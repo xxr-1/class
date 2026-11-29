@@ -1,0 +1,75 @@
+C51 COMPILER V9.54   GRAPH                                                                 05/08/2026 10:21:20 PAGE 1   
+
+
+C51 COMPILER V9.54, COMPILATION OF MODULE GRAPH
+OBJECT MODULE PLACED IN .\Objects\Graph.obj
+COMPILER INVOKED BY: D:\KEIL_C51\C51\BIN\C51.EXE Graph.c OPTIMIZE(8,SPEED) BROWSE DEBUG OBJECTEXTEND PRINT(.\Listings\Gr
+                    -aph.lst) TABS(2) OBJECT(.\Objects\Graph.obj)
+
+line level    source
+
+   1          #include "Menu.h"
+   2          #include "OLED.h"
+   3          #include "Graph.h"
+   4          #include "math.h"
+   5          #include "UART.h"
+   6          //可用行   5-32，32-59
+   7          void Graph_Draw(unsigned char func)
+   8          {
+   9   1        long graph_max,graph_min,graph_now;
+  10   1        int x;
+  11   1        int i;
+  12   1        char y;
+  13   1        if(func==Power_func)
+  14   1        {
+  15   2          OLED_ShowString(1,2,"y= *x3+ *x2+ *x+ ");
+  16   2          OLED_ShowUnsignedNum(1,4,Menu_value_all[0]);
+  17   2          OLED_ShowUnsignedNum(1,9,Menu_value_all[1]);
+  18   2          OLED_ShowUnsignedNum(1,14,Menu_value_all[2]);
+  19   2          OLED_ShowUnsignedNum(1,18,Menu_value_all[3]); 
+  20   2      //OLED_ShowUnsignedNum    
+  21   2          graph_max=graph_min=Menu_value_all[3]  ;  //取D
+  22   2          for(i=-63;i<=63;i++)
+  23   2          {
+  24   3            x=i*32*10/63;
+  25   3            graph_now=(long)Menu_value_all[0]*x*x*x/1000+(long)Menu_value_all[1]*x*x/100+(long)Menu_value_all[2]*x/
+             -10+(long)Menu_value_all[3];
+  26   3            if(graph_now>graph_max)     graph_max=graph_now;
+  27   3            else if(graph_now<graph_min)     graph_min=graph_now;
+  28   3          }
+  29   2      //    UART_SendNum(graph_max);
+  30   2      //    UART_SendNum(graph_min);
+  31   2          graph_max=labs(graph_max)>labs(graph_min)?labs(graph_max):labs(graph_min);
+  32   2          UART_SendNum(graph_max);
+  33   2          for(i=-63;i<=63;i++)
+  34   2          {
+  35   3            x=i*32*10/63;
+  36   3            graph_now=(long)Menu_value_all[0]*x*x*x/1000+(long)Menu_value_all[1]*x*x/100+(long)Menu_value_all[2]*x/
+             -10+(long)Menu_value_all[3];
+  37   3      //      UART_SendNum(graph_now);
+  38   3            y=(graph_now*27)/graph_max;
+  39   3      //      UART_SendNum(y);
+  40   3            //-->30
+  41   3            OLED_ShowDot(36-y,i+64);  //y  9->36->63    x  1->127;
+  42   3          }
+  43   2        }
+  44   1          OLED_ShowNum(8,1,-32);
+  45   1          OLED_ShowNum(8,19,32);
+  46   1          OLED_ShowNum(8,11,0);
+  47   1      }
+
+
+MODULE INFORMATION:   STATIC OVERLAYABLE
+   CODE SIZE        =    888    ----
+   CONSTANT SIZE    =     18    ----
+C51 COMPILER V9.54   GRAPH                                                                 05/08/2026 10:21:20 PAGE 2   
+
+   XDATA SIZE       =   ----    ----
+   PDATA SIZE       =   ----    ----
+   DATA SIZE        =   ----      17
+   IDATA SIZE       =   ----    ----
+   BIT SIZE         =   ----    ----
+END OF MODULE INFORMATION.
+
+
+C51 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)

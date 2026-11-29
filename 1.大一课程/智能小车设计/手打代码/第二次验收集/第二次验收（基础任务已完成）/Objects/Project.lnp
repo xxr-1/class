@@ -1,0 +1,12 @@
+".\Objects\STARTUP.obj",
+".\Objects\main.obj",
+".\Objects\OLED.obj",
+".\Objects\SPI.obj",
+".\Objects\Timer.obj",
+".\Objects\Key.obj",
+".\Objects\PC.obj",
+".\Objects\Menu.obj",
+".\Objects\Graph.obj",
+".\Objects\UART.obj" 
+TO ".\Objects\Project" 
+PRINT(".\Listings\Project.m51") RAMSIZE(256) 

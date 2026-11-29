@@ -1,0 +1,14 @@
+{
+  "provider": "Carbon Monitor Cities",
+  "website": "https://cities.carbonmonitor.org/",
+  "download_url": "https://datas.carbonmonitor.org/API/downloadFullDataset.php?source=carbon_cities",
+  "download_date": "2026-09-05",
+  "coverage_start": "2019-01-01",
+  "coverage_end": "2026-07-31",
+  "cities": 45,
+  "sectors": 5,
+  "rows": 623025,
+  "unit": "ktCO2 per daily record",
+  "sha256": "948ed3dfa5ca534f8c0d1381f91462c75a0629d73d96b665d955d34a027dbac8",
+  "note": "Official website snapshot; not the full 1500-city research archive; no boundary field in CSV."
+}

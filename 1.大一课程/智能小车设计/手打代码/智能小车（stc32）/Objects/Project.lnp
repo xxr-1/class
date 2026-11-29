@@ -1,0 +1,11 @@
+".\Objects\main.obj",
+".\Objects\PWM.obj",
+".\Objects\IRT.obj",
+".\Objects\STC32G_PWM.obj",
+".\Objects\STC32G_NVIC.obj",
+".\Objects\STC32G_Timer.obj",
+".\Objects\STC32G_Delay.obj" 
+TO ".\Objects\Project" 
+PRINT(".\Listings\Project.map") CASE 
+CLASSES (EDATA (0x0-0xFFF), 
+HDATA (0x0-0xFFF)) 

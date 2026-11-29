@@ -1,0 +1,1146 @@
+[
+  {
+    "text": "全球城市碳排放数据分析及可视化调研报告",
+    "style": "Title",
+    "line": "None",
+    "indent": "None",
+    "runs": [
+      {
+        "font": null,
+        "size": null,
+        "rpr": ""
+      }
+    ]
+  },
+  {
+    "text": "姓名：徐新锐　学号：25061816　",
+    "style": "Normal",
+    "line": "None",
+    "indent": "None",
+    "runs": [
+      {
+        "font": null,
+        "size": null,
+        "rpr": ""
+      }
+    ]
+  },
+  {
+    "text": "课程：软件开发实践",
+    "style": "Normal",
+    "line": "None",
+    "indent": "None",
+    "runs": [
+      {
+        "font": null,
+        "size": null,
+        "rpr": ""
+      }
+    ]
+  },
+  {
+    "text": "一 研究背景与调研目标",
+    "style": "Heading 1",
+    "line": "None",
+    "indent": "None",
+    "runs": [
+      {
+        "font": null,
+        "size": null,
+        "rpr": ""
+      }
+    ]
+  },
+  {
+    "text": "城市碳排放分析的价值，在于把不同时间、不同部门的排放变化转化为可以核查和解释的信息。本项目",
+    "style": "Normal",
+    "line": "None",
+    "indent": "None",
+    "runs": [
+      {
+        "font": null,
+        "size": null,
+        "rpr": ""
+      }
+    ]
+  },
+  {
+    "text": "分析显示，样本城市的累计排放规模和部门结构存在较大差异。项目使用九维标准化特征进行 K-M",
+    "style": "Normal",
+    "line": "None",
+    "indent": "None",
+    "runs": [
+      {
+        "font": null,
+        "size": null,
+        "rpr": ""
+      }
+    ]
+  },
+  {
+    "text": "本调研围绕三个问题展开：高频排放数据如何支持城市分析；聚类、降维与时间序列方法如何在代码中",
+    "style": "Normal",
+    "line": "None",
+    "indent": "None",
+    "runs": [
+      {
+        "font": null,
+        "size": null,
+        "rpr": ""
+      }
+    ]
+  },
+  {
+    "text": "1 城市排放分析的技术基础",
+    "style": "Heading 2",
+    "line": "None",
+    "indent": "None",
+    "runs": [
+      {
+        "font": null,
+        "size": null,
+        "rpr": ""
+      }
+    ]
+  },
+  {
+    "text": "排放估计通常结合活动水平与排放因子。与低频统计清单相比，电力、交通和工业等活动信息可以帮助",
+    "style": "Normal",
+    "line": "None",
+    "indent": "None",
+    "runs": [
+      {
+        "font": null,
+        "size": null,
+        "rpr": ""
+      }
+    ]
+  },
+  {
+    "text": "2 比较与解释的边界",
+    "style": "Heading 2",
+    "line": "None",
+    "indent": "None",
+    "runs": [
+      {
+        "font": null,
+        "size": null,
+        "rpr": ""
+      }
+    ]
+  },
+  {
+    "text": "排放量、空气中的二氧化碳浓度与温室气体当量不是同一概念。本项目分析的是数据提供方发布的二氧",
+    "style": "Normal",
+    "line": "None",
+    "indent": "None",
+    "runs": [
+      {
+        "font": null,
+        "size": null,
+        "rpr": ""
+      }
+    ]
+  },
+  {
+    "text": "二 技术发展与产业应用",
+    "style": "Heading 1",
+    "line": "None",
+    "indent": "None",
+    "runs": [
+      {
+        "font": null,
+        "size": null,
+        "rpr": ""
+      }
+    ]
+  },
+  {
+    "text": "1 多源监测与数据核查",
+    "style": "Heading 2",
+    "line": "None",
+    "indent": "None",
+    "runs": [
+      {
+        "font": null,
+        "size": null,
+        "rpr": ""
+      }
+    ]
+  },
+  {
+    "text": "城市排放分析可以结合统计清单、能源活动、交通信息与遥感观测。Climate TRACE 的",
+    "style": "Normal",
+    "line": "None",
+    "indent": "None",
+    "runs": [
+      {
+        "font": null,
+        "size": null,
+        "rpr": ""
+      }
+    ]
+  },
+  {
+    "text": "本项目直接使用已有 CSV 估计数据，没有接入卫星、物联网传感器或企业能耗台账。多源融合属",
+    "style": "Normal",
+    "line": "None",
+    "indent": "None",
+    "runs": [
+      {
+        "font": null,
+        "size": null,
+        "rpr": ""
+      }
+    ]
+  },
+  {
+    "text": "2 从图表分析到应用支持",
+    "style": "Heading 2",
+    "line": "None",
+    "indent": "None",
+    "runs": [
+      {
+        "font": null,
+        "size": null,
+        "rpr": ""
+      }
+    ]
+  },
+  {
+    "text": "政府与城市研究机构可以借助部门结构筛查重点核查领域：工业占比较高时进一步调查生产活动，交通",
+    "style": "Normal",
+    "line": "None",
+    "indent": "None",
+    "runs": [
+      {
+        "font": null,
+        "size": null,
+        "rpr": ""
+      }
+    ]
+  },
+  {
+    "text": "GPC 为城市温室气体核算与报告提供框架，强调一致、透明的口径。[3] 高频排放估计可以补",
+    "style": "Normal",
+    "line": "None",
+    "indent": "None",
+    "runs": [
+      {
+        "font": null,
+        "size": null,
+        "rpr": ""
+      }
+    ]
+  },
+  {
+    "text": "3 算法选型与可信表达",
+    "style": "Heading 2",
+    "line": "None",
+    "indent": "None",
+    "runs": [
+      {
+        "font": null,
+        "size": null,
+        "rpr": ""
+      }
+    ]
+  },
+  {
+    "text": "K-Means 适合按数值特征探索相似城市；PCA 适合把多维特征压缩为便于观察的坐标；S",
+    "style": "Normal",
+    "line": "None",
+    "indent": "None",
+    "runs": [
+      {
+        "font": null,
+        "size": null,
+        "rpr": ""
+      }
+    ]
+  },
+  {
+    "text": "更复杂的预测模型、交互仪表盘和外部变量可以作为扩展，但应首先补充数据版本管理、时间回测和基",
+    "style": "Normal",
+    "line": "None",
+    "indent": "None",
+    "runs": [
+      {
+        "font": null,
+        "size": null,
+        "rpr": ""
+      }
+    ]
+  },
+  {
+    "text": "三 数据来源与清洗实现",
+    "style": "Heading 1",
+    "line": "None",
+    "indent": "None",
+    "runs": [
+      {
+        "font": null,
+        "size": null,
+        "rpr": ""
+      }
+    ]
+  },
+  {
+    "text": "1 原始记录与获取方式",
+    "style": "Heading 2",
+    "line": "None",
+    "indent": "None",
+    "runs": [
+      {
+        "font": null,
+        "size": null,
+        "rpr": ""
+      }
+    ]
+  },
+  {
+    "text": "原始文件保存在 data 目录，由 Carbon Monitor Cities 官方下载接",
+    "style": "Normal",
+    "line": "None",
+    "indent": "None",
+    "runs": [
+      {
+        "font": null,
+        "size": null,
+        "rpr": ""
+      }
+    ]
+  },
+  {
+    "text": "一条记录表示一座城市某一天某部门的排放量，单位按项目使用的 ktCO2 表达，1000 k",
+    "style": "Normal",
+    "line": "None",
+    "indent": "None",
+    "runs": [
+      {
+        "font": null,
+        "size": null,
+        "rpr": ""
+      }
+    ]
+  },
+  {
+    "text": "2 清洗规则与覆盖情况",
+    "style": "Heading 2",
+    "line": "None",
+    "indent": "None",
+    "runs": [
+      {
+        "font": null,
+        "size": null,
+        "rpr": ""
+      }
+    ]
+  },
+  {
+    "text": "load_and_clean() 使用 pandas 读入 CSV，删除指定冗余列，解析日",
+    "style": "Normal",
+    "line": "None",
+    "indent": "None",
+    "runs": [
+      {
+        "font": null,
+        "size": null,
+        "rpr": ""
+      }
+    ]
+  },
+  {
+    "text": "当前代码没有实现 IQR 异常标记、未知部门拒绝、无穷值专门检查或同一城市日期部门下不同数",
+    "style": "Normal",
+    "line": "None",
+    "indent": "None",
+    "runs": [
+      {
+        "font": null,
+        "size": null,
+        "rpr": ""
+      }
+    ]
+  },
+  {
+    "text": "3 时间与汇总口径",
+    "style": "Heading 2",
+    "line": "None",
+    "indent": "None",
+    "runs": [
+      {
+        "font": null,
+        "size": null,
+        "rpr": ""
+      }
+    ]
+  },
+  {
+    "text": "程序按年输出城市与部门汇总，相关表中的 2026 年仅覆盖 1—7 月，不能直接与其他完整",
+    "style": "Normal",
+    "line": "None",
+    "indent": "None",
+    "runs": [
+      {
+        "font": null,
+        "size": null,
+        "rpr": ""
+      }
+    ]
+  },
+  {
+    "text": "四 描述性统计与城市差异",
+    "style": "Heading 1",
+    "line": "None",
+    "indent": "None",
+    "runs": [
+      {
+        "font": null,
+        "size": null,
+        "rpr": ""
+      }
+    ]
+  },
+  {
+    "text": "当前样本覆盖 23 个国家和 6 个大洲。全观察期排放合计约 1916.02 万 ktCO",
+    "style": "Normal",
+    "line": "None",
+    "indent": "None",
+    "runs": [
+      {
+        "font": null,
+        "size": null,
+        "rpr": ""
+      }
+    ]
+  },
+  {
+    "text": "上海全观察期累计排放约 402.07 万 ktCO2，东京约 142.03 万 ktCO2",
+    "style": "Normal",
+    "line": "None",
+    "indent": "None",
+    "runs": [
+      {
+        "font": null,
+        "size": null,
+        "rpr": ""
+      }
+    ]
+  },
+  {
+    "text": "图1 样本城市全观察期累计排放排名",
+    "style": "Caption",
+    "line": "None",
+    "indent": "None",
+    "runs": [
+      {
+        "font": null,
+        "size": null,
+        "rpr": ""
+      }
+    ]
+  },
+  {
+    "text": "程序还输出排放趋势、部门构成、季节性、国家样本对比、疫情时期变化与城市热力图。图题沿用代码",
+    "style": "Normal",
+    "line": "None",
+    "indent": "None",
+    "runs": [
+      {
+        "font": null,
+        "size": null,
+        "rpr": ""
+      }
+    ]
+  },
+  {
+    "text": "五 部门结构与聚类特征",
+    "style": "Heading 1",
+    "line": "None",
+    "indent": "None",
+    "runs": [
+      {
+        "font": null,
+        "size": null,
+        "rpr": ""
+      }
+    ]
+  },
+  {
+    "text": "1 全观察期部门结构",
+    "style": "Heading 2",
+    "line": "None",
+    "indent": "None",
+    "runs": [
+      {
+        "font": null,
+        "size": null,
+        "rpr": ""
+      }
+    ]
+  },
+  {
+    "text": "样本累计排放中，工业占 52.11%，电力占 19.56%，居民占 15.44%，地面交通",
+    "style": "Normal",
+    "line": "None",
+    "indent": "None",
+    "runs": [
+      {
+        "font": null,
+        "size": null,
+        "rpr": ""
+      }
+    ]
+  },
+  {
+    "text": "2 九维特征如何构造",
+    "style": "Heading 2",
+    "line": "None",
+    "indent": "None",
+    "runs": [
+      {
+        "font": null,
+        "size": null,
+        "rpr": ""
+      }
+    ]
+  },
+  {
+    "text": "build_features() 将明细数据整理为每座城市一行，共 45 行、9 列。前三",
+    "style": "Normal",
+    "line": "None",
+    "indent": "None",
+    "runs": [
+      {
+        "font": null,
+        "size": null,
+        "rpr": ""
+      }
+    ]
+  },
+  {
+    "text": "例如，一城两天两个部门的排放为 10、2、14、4，则 total 为 30，daily_",
+    "style": "Normal",
+    "line": "None",
+    "indent": "None",
+    "runs": [
+      {
+        "font": null,
+        "size": null,
+        "rpr": ""
+      }
+    ]
+  },
+  {
+    "text": "3 标准化与特征限制",
+    "style": "Heading 2",
+    "line": "None",
+    "indent": "None",
+    "runs": [
+      {
+        "font": null,
+        "size": null,
+        "rpr": ""
+      }
+    ]
+  },
+  {
+    "text": "StandardScaler 对九列分别进行标准化，即“该值减去该列城市均值，再除以该列标",
+    "style": "Normal",
+    "line": "None",
+    "indent": "None",
+    "runs": [
+      {
+        "font": null,
+        "size": null,
+        "rpr": ""
+      }
+    ]
+  },
+  {
+    "text": "build_features() 最后将缺失特征填为 0。基期排放不大于 0 时增长率先返",
+    "style": "Normal",
+    "line": "None",
+    "indent": "None",
+    "runs": [
+      {
+        "font": null,
+        "size": null,
+        "rpr": ""
+      }
+    ]
+  },
+  {
+    "text": "六 KMeans 聚类与 PCA 展示",
+    "style": "Heading 1",
+    "line": "None",
+    "indent": "None",
+    "runs": [
+      {
+        "font": null,
+        "size": null,
+        "rpr": ""
+      }
+    ]
+  },
+  {
+    "text": "1 聚类实现与参数选择",
+    "style": "Heading 2",
+    "line": "None",
+    "indent": "None",
+    "runs": [
+      {
+        "font": null,
+        "size": null,
+        "rpr": ""
+      }
+    ]
+  },
+  {
+    "text": "程序使用 K-Means 将城市分配给最近的中心，并以组内均值更新中心，反复执行以减小簇内",
+    "style": "Normal",
+    "line": "None",
+    "indent": "None",
+    "runs": [
+      {
+        "font": null,
+        "size": null,
+        "rpr": ""
+      }
+    ]
+  },
+  {
+    "text": "程序比较 K=2 至 8，最终在代码中固定 K=4。现有指标中，K=2 的轮廓系数约 0.",
+    "style": "Normal",
+    "line": "None",
+    "indent": "None",
+    "runs": [
+      {
+        "font": null,
+        "size": null,
+        "rpr": ""
+      }
+    ]
+  },
+  {
+    "text": "2 PCA 的作用",
+    "style": "Heading 2",
+    "line": "None",
+    "indent": "None",
+    "runs": [
+      {
+        "font": null,
+        "size": null,
+        "rpr": ""
+      }
+    ]
+  },
+  {
+    "text": "聚类完成后，PCA(n_components=2, random_state=42) 把同",
+    "style": "Normal",
+    "line": "None",
+    "indent": "None",
+    "runs": [
+      {
+        "font": null,
+        "size": null,
+        "rpr": ""
+      }
+    ]
+  },
+  {
+    "text": "图2 九维特征聚类结果的 PCA 二维展示",
+    "style": "Caption",
+    "line": "None",
+    "indent": "None",
+    "runs": [
+      {
+        "font": null,
+        "size": null,
+        "rpr": ""
+      }
+    ]
+  },
+  {
+    "text": "两个坐标轴标注各自的解释方差比例，二者相加反映二维图保留的方差。该比例不代表模型准确率。降",
+    "style": "Normal",
+    "line": "None",
+    "indent": "None",
+    "runs": [
+      {
+        "font": null,
+        "size": null,
+        "rpr": ""
+      }
+    ]
+  },
+  {
+    "text": "七 聚类结果及解释边界",
+    "style": "Heading 1",
+    "line": "None",
+    "indent": "None",
+    "runs": [
+      {
+        "font": null,
+        "size": null,
+        "rpr": ""
+      }
+    ]
+  },
+  {
+    "text": "现有聚类结果中，簇 0 有 8 座城市，簇 1 有 17 座，簇 2 有 1 座，簇 3 ",
+    "style": "Normal",
+    "line": "None",
+    "indent": "None",
+    "runs": [
+      {
+        "font": null,
+        "size": null,
+        "rpr": ""
+      }
+    ]
+  },
+  {
+    "text": "上海单独成簇与其累计排放、记录波动和工业占比等突出特征相一致，但不能由此断言它在任何特征设",
+    "style": "Normal",
+    "line": "None",
+    "indent": "None",
+    "runs": [
+      {
+        "font": null,
+        "size": null,
+        "rpr": ""
+      }
+    ]
+  },
+  {
+    "text": "程序的雷达图先把簇号接回原始明细，再按“簇与部门”求和并计算占比。当前 fig10 的半径",
+    "style": "Normal",
+    "line": "None",
+    "indent": "None",
+    "runs": [
+      {
+        "font": null,
+        "size": null,
+        "rpr": ""
+      }
+    ]
+  },
+  {
+    "text": "后续验证方向",
+    "style": "Heading 2",
+    "line": "None",
+    "indent": "None",
+    "runs": [
+      {
+        "font": null,
+        "size": null,
+        "rpr": ""
+      }
+    ]
+  },
+  {
+    "text": "应优先检查冗余特征、异常值影响和不同初始化下的稳定性，再比较不同 K 值及特征组合。若研究",
+    "style": "Normal",
+    "line": "None",
+    "indent": "None",
+    "runs": [
+      {
+        "font": null,
+        "size": null,
+        "rpr": ""
+      }
+    ]
+  },
+  {
+    "text": "八 月度排放预测",
+    "style": "Heading 1",
+    "line": "None",
+    "indent": "None",
+    "runs": [
+      {
+        "font": null,
+        "size": null,
+        "rpr": ""
+      }
+    ]
+  },
+  {
+    "text": "1 序列构造与模型",
+    "style": "Heading 2",
+    "line": "None",
+    "indent": "None",
+    "runs": [
+      {
+        "font": null,
+        "size": null,
+        "rpr": ""
+      }
+    ]
+  },
+  {
+    "text": "time_series_forecast() 按 year_month 对所有样本记录的 ",
+    "style": "Normal",
+    "line": "None",
+    "indent": "None",
+    "runs": [
+      {
+        "font": null,
+        "size": null,
+        "rpr": ""
+      }
+    ]
+  },
+  {
+    "text": "程序首先用 additive 加法模型、period=12 分解观测序列为趋势、季节与残差",
+    "style": "Normal",
+    "line": "None",
+    "indent": "None",
+    "runs": [
+      {
+        "font": null,
+        "size": null,
+        "rpr": ""
+      }
+    ]
+  },
+  {
+    "text": "虽然代码调用 SARIMAX 类，但未传入外部解释变量，因此使用的是 SARIMA 形式。",
+    "style": "Normal",
+    "line": "None",
+    "indent": "None",
+    "runs": [
+      {
+        "font": null,
+        "size": null,
+        "rpr": ""
+      }
+    ]
+  },
+  {
+    "text": "图3 样本月度排放未来十二个月预测",
+    "style": "Caption",
+    "line": "None",
+    "indent": "None",
+    "runs": [
+      {
+        "font": null,
+        "size": null,
+        "rpr": ""
+      }
+    ]
+  },
+  {
+    "text": "2 输出与不确定性",
+    "style": "Heading 2",
+    "line": "None",
+    "indent": "None",
+    "runs": [
+      {
+        "font": null,
+        "size": null,
+        "rpr": ""
+      }
+    ]
+  },
+  {
+    "text": "get_forecast(steps=12) 从历史结束后预测 12 个月，即 2026 ",
+    "style": "Normal",
+    "line": "None",
+    "indent": "None",
+    "runs": [
+      {
+        "font": null,
+        "size": null,
+        "rpr": ""
+      }
+    ]
+  },
+  {
+    "text": "九 软件实现与结果验证",
+    "style": "Heading 1",
+    "line": "None",
+    "indent": "None",
+    "runs": [
+      {
+        "font": null,
+        "size": null,
+        "rpr": ""
+      }
+    ]
+  },
+  {
+    "text": "1 工程组织与产出",
+    "style": "Heading 2",
+    "line": "None",
+    "indent": "None",
+    "runs": [
+      {
+        "font": null,
+        "size": null,
+        "rpr": ""
+      }
+    ]
+  },
+  {
+    "text": "analysis.py 是分析入口。main() 依次调用数据清洗、描述性统计、七类基础可",
+    "style": "Normal",
+    "line": "None",
+    "indent": "None",
+    "runs": [
+      {
+        "font": null,
+        "size": null,
+        "rpr": ""
+      }
+    ]
+  },
+  {
+    "text": "报告生成脚本独立于分析流程，负责将文字和已有图像组织为 Word 文档。当前成果以本地静态",
+    "style": "Normal",
+    "line": "None",
+    "indent": "None",
+    "runs": [
+      {
+        "font": null,
+        "size": null,
+        "rpr": ""
+      }
+    ]
+  },
+  {
+    "text": "2 现有证据与尚未完成的验证",
+    "style": "Heading 2",
+    "line": "None",
+    "indent": "None",
+    "runs": [
+      {
+        "font": null,
+        "size": null,
+        "rpr": ""
+      }
+    ]
+  },
+  {
+    "text": "本报告数值依据当前本地数据核对与 outputs 中的统计、聚类和预测结果整理。已有结果文",
+    "style": "Normal",
+    "line": "None",
+    "indent": "None",
+    "runs": [
+      {
+        "font": null,
+        "size": null,
+        "rpr": ""
+      }
+    ]
+  },
+  {
+    "text": "后续可按时间保留最后 12 个月，以更早月份拟合模型，比较预测与真实月总量，并以去年同月值",
+    "style": "Normal",
+    "line": "None",
+    "indent": "None",
+    "runs": [
+      {
+        "font": null,
+        "size": null,
+        "rpr": ""
+      }
+    ]
+  },
+  {
+    "text": "3 维护与复现",
+    "style": "Heading 2",
+    "line": "None",
+    "indent": "None",
+    "runs": [
+      {
+        "font": null,
+        "size": null,
+        "rpr": ""
+      }
+    ]
+  },
+  {
+    "text": "分析时应保留原始数据快照、运行环境和输出。官网可能修订历史值，更新数据后需要一起更新统计、",
+    "style": "Normal",
+    "line": "None",
+    "indent": "None",
+    "runs": [
+      {
+        "font": null,
+        "size": null,
+        "rpr": ""
+      }
+    ]
+  },
+  {
+    "text": "十 实践认识与结论",
+    "style": "Heading 1",
+    "line": "None",
+    "indent": "None",
+    "runs": [
+      {
+        "font": null,
+        "size": null,
+        "rpr": ""
+      }
+    ]
+  },
+  {
+    "text": "本项目展示了从真实城市排放记录到统计图表、分组和预测的完整分析流程。九维特征聚类将城市规模",
+    "style": "Normal",
+    "line": "None",
+    "indent": "None",
+    "runs": [
+      {
+        "font": null,
+        "size": null,
+        "rpr": ""
+      }
+    ]
+  },
+  {
+    "text": "实践中最重要的认识，是代码能够输出结果并不代表结论已经充分验证。部门日记录均值与城市日均总",
+    "style": "Normal",
+    "line": "None",
+    "indent": "None",
+    "runs": [
+      {
+        "font": null,
+        "size": null,
+        "rpr": ""
+      }
+    ]
+  },
+  {
+    "text": "面向绿色低碳发展，学生可以通过准确引用开放数据、保持代码清晰和说明不确定性承担实际责任。研",
+    "style": "Normal",
+    "line": "None",
+    "indent": "None",
+    "runs": [
+      {
+        "font": null,
+        "size": null,
+        "rpr": ""
+      }
+    ]
+  },
+  {
+    "text": "后续工作应优先补充冲突记录与完整性检查，改进日统计口径与冗余特征处理，检验 K 值和模型阶",
+    "style": "Normal",
+    "line": "None",
+    "indent": "None",
+    "runs": [
+      {
+        "font": null,
+        "size": null,
+        "rpr": ""
+      }
+    ]
+  },
+  {
+    "text": "参考文献",
+    "style": "Heading 1",
+    "line": "None",
+    "indent": "None",
+    "runs": [
+      {
+        "font": null,
+        "size": null,
+        "rpr": ""
+      }
+    ]
+  },
+  {
+    "text": "[1] Huo D, Huang X, Dou X, et al. Carbon Moni",
+    "style": "Normal",
+    "line": "None",
+    "indent": "None",
+    "runs": [
+      {
+        "font": null,
+        "size": null,
+        "rpr": ""
+      }
+    ]
+  },
+  {
+    "text": "[2] Climate TRACE. Our Approach. https://clim",
+    "style": "Normal",
+    "line": "None",
+    "indent": "None",
+    "runs": [
+      {
+        "font": null,
+        "size": null,
+        "rpr": ""
+      }
+    ]
+  },
+  {
+    "text": "[3] WRI, C40, ICLEI. GHG Protocol for Cities.",
+    "style": "Normal",
+    "line": "None",
+    "indent": "None",
+    "runs": [
+      {
+        "font": null,
+        "size": null,
+        "rpr": ""
+      }
+    ]
+  },
+  {
+    "text": "[4] Carbon Monitor Cities. Official website a",
+    "style": "Normal",
+    "line": "None",
+    "indent": "None",
+    "runs": [
+      {
+        "font": null,
+        "size": null,
+        "rpr": ""
+      }
+    ]
+  },
+  {
+    "text": "[5] scikit-learn developers. KMeans and silho",
+    "style": "Normal",
+    "line": "None",
+    "indent": "None",
+    "runs": [
+      {
+        "font": null,
+        "size": null,
+        "rpr": ""
+      }
+    ]
+  },
+  {
+    "text": "[6] scikit-learn developers. PCA and Standard",
+    "style": "Normal",
+    "line": "None",
+    "indent": "None",
+    "runs": [
+      {
+        "font": null,
+        "size": null,
+        "rpr": ""
+      }
+    ]
+  },
+  {
+    "text": "[7] statsmodels developers. SARIMAX API docum",
+    "style": "Normal",
+    "line": "None",
+    "indent": "None",
+    "runs": [
+      {
+        "font": null,
+        "size": null,
+        "rpr": ""
+      }
+    ]
+  }
+]

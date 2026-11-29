@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>学习目标</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: "Microsoft YaHei", Arial, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa, #c3cfe2);
+            color: #333;
+        }
+
+        .container {
+            width: 70%;
+            max-width: 800px;
+            margin: 60px auto;
+            background: #fff;
+            border-radius: 16px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+            padding: 40px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #4a90e2;
+        }
+
+        p {
+            line-height: 1.8;
+            font-size: 18px;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 10px 20px;
+            background: #4a90e2;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 8px;
+        }
+
+        .back-btn:hover {
+            background: #357abd;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>我的学习目标</h1>
+        <p>
+            我希望在大学期间打好计算机基础，掌握C语言，python等编程语言，以及操作系统，数据组成原理等基础知识，除此之外我打算加入一个科技类竞赛社团，比如智能车，并在其中学会如何将软件编程转化为实物成果
+        </p>
+        <p>
+            在《计算机导论》课程的学习过程中，我会认真学习计算机的基本原理、硬件组成、软件系统以及网络知识，
+            并努力把所学内容应用到实际操作中，提升自己的综合能力。
+        </p>
+
+        <a href="主页面（入口）.html" class="back-btn">返回首页</a>
+    </div>
+</body>
+</html>

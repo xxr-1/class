@@ -1,0 +1,132 @@
+C251 COMPILER V5.60.0,  PWM                                                                16/06/26  19:29:31  PAGE 1   
+
+
+C251 COMPILER V5.60.0, COMPILATION OF MODULE PWM
+OBJECT MODULE PLACED IN .\Objects\PWM.obj
+COMPILER INVOKED BY: C:\keil_v5\C251\C251\BIN\C251.EXE PWM.c INTR2 BROWSE DEBUG PRINT(.\Listings\PWM.lst) TABS(2) OBJECT
+                    -(.\Objects\PWM.obj) 
+
+stmt  level    source
+
+    1          #include <STC32G.H>
+    2          #include "PWM.h"
+    3          #include  "STC32G_Timer.h"
+    4          #include "IRT.h"
+    5          #include  "STC32G_NVIC.h"
+    6          u16 PWM_Period = 2000;
+    7          PWMx_Duty PWMB_Duty;
+    8          #define MAIN_Fosc   24000000L
+    9          void PWM_Init(void)
+   10          {
+   11   1        P2M1=0x00;
+   12   1        P2M0=0xFF;
+   13   1        P4M1&=~(0x01<<5);
+   14   1        P4M0|=(0x01<<5);
+   15   1        P4M1&=~(0x16);
+   16   1        P4M0|=(0x16);
+   17   1      }
+   18          void  Timer_config(void)
+   19          {
+   20   1        TIM_InitTypeDef   TIM_InitStructure;
+   21   1        TIM_InitStructure.TIM_Mode      = TIM_16BitAutoReload;  
+   22   1        TIM_InitStructure.TIM_ClkSource = TIM_CLOCK_1T;   
+   23   1        TIM_InitStructure.TIM_ClkOut    = DISABLE;      
+   24   1        TIM_InitStructure.TIM_Value     = (u16)(65536UL - (MAIN_Fosc / 1000UL));    
+   25   1        TIM_InitStructure.TIM_PS        = 0;        
+   26   1        TIM_InitStructure.TIM_Run       = ENABLE;       
+   27   1        Timer_Inilize(Timer0,&TIM_InitStructure);       
+   28   1        NVIC_Timer0_Init(ENABLE,Priority_0);    
+   29   1      }
+   30          void  PWM_config(void)
+   31          {
+   32   1        PWMx_InitDefine   PWMx_InitStructure;
+   33   1      
+   34   1        PWMx_InitStructure.PWM_Mode    =  CCMRn_PWM_MODE1;  
+   35   1        PWMx_InitStructure.PWM_Duty    = PWMB_Duty.PWM5_Duty; 
+   36   1        PWMx_InitStructure.PWM_EnoSelect   = ENO5P;       
+   37   1        PWM_Configuration(PWM5, &PWMx_InitStructure);       
+   38   1      
+   39   1        PWMx_InitStructure.PWM_Mode    =  CCMRn_PWM_MODE1;  
+   40   1        PWMx_InitStructure.PWM_Duty    = PWMB_Duty.PWM6_Duty; 
+   41   1        PWMx_InitStructure.PWM_EnoSelect   = ENO6P;         
+   42   1        PWM_Configuration(PWM6, &PWMx_InitStructure);   
+   43   1        
+   44   1        PWMx_InitStructure.PWM_Period   = PWM_Period; 
+   45   1        PWMx_InitStructure.PWM_DeadTime = 0;                
+   46   1        PWMx_InitStructure.PWM_MainOutEnable= ENABLE;       
+   47   1        PWMx_InitStructure.PWM_CEN_Enable   = ENABLE;       
+   48   1        PWM_Configuration(PWMB, &PWMx_InitStructure);       
+   49   1      
+   50   1        PWM6_USE_P21();
+   51   1        PWM5_USE_P20();
+   52   1        NVIC_PWM_Init(PWMB,DISABLE,Priority_0);
+   53   1      }
+   54          void PWM_SetL(int Speed)
+   55          {
+   56   1        if(Speed<0)
+   57   1        {
+   58   2          AIN1=1;
+C251 COMPILER V5.60.0,  PWM                                                                16/06/26  19:29:31  PAGE 2   
+
+   59   2          AIN2=0;
+   60   2          Speed=-Speed;
+   61   2        }
+   62   1        else
+   63   1        {
+   64   2          AIN1=0;
+   65   2          AIN2=1;
+   66   2        }
+   67   1      /*设置占空比   */
+   68   1        PWMB_Duty.PWM6_Duty = Speed*(PWM_Period/100); 
+   69   1      //  UpdatePwm(PWMB, &PWMB_Duty);  
+   70   1      /*             */
+   71   1        
+   72   1      }
+   73          void PWM_SetR(int Speed)
+   74          {
+   75   1        if(Speed<0)
+   76   1        {
+   77   2          BIN1=0;
+   78   2          BIN2=1;
+   79   2          Speed=-Speed;
+   80   2        }
+   81   1        else
+   82   1        {
+   83   2          BIN1=1;
+   84   2          BIN2=0;
+   85   2        }
+   86   1      /*设置占空比   */
+   87   1        PWMB_Duty.PWM5_Duty = Speed*(PWM_Period/100); 
+   88   1      //  UpdatePwm(PWMB, &PWMB_Duty);
+   89   1      /*             */ 
+   90   1      }
+   91          void PWM_Run(int a,int b)
+   92          {
+   93   1        PWM_SetL(a*P_Speed*0.90/100);
+   94   1        PWM_SetR(b*P_Speed*0.90/100);
+   95   1        UpdatePwm(PWMB, &PWMB_Duty);  
+   96   1      }
+
+
+Module Information          Static   Overlayable
+------------------------------------------------
+  code size            =       333     ------
+  ecode size           =    ------     ------
+  data size            =        18         16
+  idata size           =    ------     ------
+  pdata size           =    ------     ------
+  xdata size           =    ------     ------
+  xdata-const size     =    ------     ------
+  edata size           =    ------     ------
+  bit size             =    ------     ------
+  ebit size            =    ------     ------
+  bitaddressable size  =    ------     ------
+  ebitaddressable size =    ------     ------
+  far data size        =    ------     ------
+  huge data size       =    ------     ------
+  const size           =    ------     ------
+  hconst size          =    ------     ------
+End of Module Information.
+
+
+C251 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)

@@ -1,0 +1,42 @@
+C51 COMPILER V9.54   SPI                                                                   05/08/2026 10:21:19 PAGE 1   
+
+
+C51 COMPILER V9.54, COMPILATION OF MODULE SPI
+OBJECT MODULE PLACED IN .\Objects\SPI.obj
+COMPILER INVOKED BY: D:\KEIL_C51\C51\BIN\C51.EXE SPI.c OPTIMIZE(8,SPEED) BROWSE DEBUG OBJECTEXTEND PRINT(.\Listings\SPI.
+                    -lst) TABS(2) OBJECT(.\Objects\SPI.obj)
+
+line level    source
+
+   1          #include <REGX52.H>
+   2          #include "SPI.h"
+   3          void SPI_SendByte(unsigned char Byte,unsigned char cmd)
+   4          {
+   5   1        unsigned char i;
+   6   1        SPI_CS(0);
+   7   1        if(cmd)      SPI_DC(1);
+   8   1        else         SPI_DC(0);
+   9   1        for(i=0;i<8;i++)
+  10   1        {
+  11   2          SPI_SCL(0);
+  12   2          if(Byte&(0x80>>i))    SPI_SDA(1);
+  13   2          else     SPI_SDA(0);
+  14   2          SPI_SCL(1);
+  15   2        }
+  16   1        SPI_DC(0);
+  17   1        SPI_CS(1);
+  18   1      }
+
+
+MODULE INFORMATION:   STATIC OVERLAYABLE
+   CODE SIZE        =     58    ----
+   CONSTANT SIZE    =   ----    ----
+   XDATA SIZE       =   ----    ----
+   PDATA SIZE       =   ----    ----
+   DATA SIZE        =   ----    ----
+   IDATA SIZE       =   ----    ----
+   BIT SIZE         =   ----    ----
+END OF MODULE INFORMATION.
+
+
+C51 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)

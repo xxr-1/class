@@ -1,0 +1,181 @@
+C251 COMPILER V5.60.0,  main                                                               01/06/26  19:36:04  PAGE 1   
+
+
+C251 COMPILER V5.60.0, COMPILATION OF MODULE main
+OBJECT MODULE PLACED IN .\Objects\main.obj
+COMPILER INVOKED BY: C:\keil_v5\C251\C251\BIN\C251.EXE main.c XSMALL BROWSE DEBUG PRINT(.\Listings\main.lst) TABS(2) OBJ
+                    -ECT(.\Objects\main.obj) 
+
+stmt  level    source
+
+    1          //  @布丁橘长 2023/02/24
+    2          //  PWM示例程序，输出1路PWM，五向开关左右键控制1个舵机（SG92R），向上计数模式，PWM模式1
+    3          //  实验开发板：STC32G12K128屠龙刀三.1 主频@12MHz
+    4          
+    5          #include <STC32G.H>
+    6          #include "config.h"
+    7          
+    8          #define PWM_PSC       (120-1) //12分频
+    9          #define PWM_PERIOD    2000    //周期20毫秒
+   10          #define PWM_DUTY_0    50      //占空比2.5%
+   11          #define PWM_DUTY_45   100   //占空比5%  
+   12          #define PWM_DUTY_90   150   //占空比7.5%
+   13          #define PWM_DUTY_135  200   //占空比10%
+   14          #define PWM_DUTY_180  250   //占空比12.5%
+   15          
+   16          sbit KEY_LEFT   = P7^2;       //左键：P7.2
+   17          sbit KEY_RIGHT  = P7^1;       //右键：P7.1
+   18          
+   19          void PWMA_Config(void);       //PWMA初始化设置函数
+   20          void Timer0_Init(void);       //定时器0初始化函数
+   21          void keyscan();               //按键扫描函数
+   22          void Update_duty();           //更新占空比函数
+   23          
+   24          bit B_10ms;                   //10ms计时标志
+   25          u8 keydelay_left,keydelay_right;
+   26          u16 duty;
+   27          u8 angle;
+   28          bit dutychange;
+   29          
+   30          void main(void)
+   31          {
+   32   1        EAXFR = 1;                  // 使能访问 XFR
+   33   1        CKCON = 0x00;               // 设置外部数据总线速度为最快
+   34   1        WTST = 0x00;                // 设置程序代码等待参数，等待时间为0个时钟，CPU执行程序速度最快
+   35   1      
+   36   1        P0M1 = 0x00;P0M0 = 0x00;    //设置P0口为准双向口模式 //00：准双向口 01：推挽输出 10：高阻输入 11：开漏输出
+   37   1        P1M1 = 0x00;P1M0 = 0xFF;    //设置P1口为准双向口模式 //00：准双向口 01：推挽输出 10：高阻输入 11：开漏输出
+   38   1        P2M1 = 0x00;P2M0 = 0x00;    //设置P2口为准双向口模式 //00：准双向口 01：推挽输出 10：高阻输入 11：开漏输出
+   39   1        P3M1 = 0x00;P3M0 = 0x00;    //设置P3口为准双向口模式 //00：准双向口 01：推挽输出 10：高阻输入 11：开漏输出
+   40   1        P4M1 = 0x00;P4M0 = 0x00;    //设置P4口为准双向口模式 //00：准双向口 01：推挽输出 10：高阻输入 11：开漏输出
+   41   1        P5M1 = 0x00;P5M0 = 0x00;    //设置P5口为准双向口模式 //00：准双向口 01：推挽输出 10：高阻输入 11：开漏输出
+   42   1        P6M1 = 0x00;P6M0 = 0x00;    //设置P6口为准双向口模式 //00：准双向口 01：推挽输出 10：高阻输入 11：开漏输出
+   43   1        P7M1 = 0x00;P7M0 = 0x00;    //设置P7口为准双向口模式 //00：准双向口 01：推挽输出 10：高阻输入 11：开漏输出
+   44   1        
+   45   1        duty = PWM_DUTY_0;          //舵机初始角度0
+   46   1        PWMA_Config();              //PWMA初始化设置
+   47   1        Update_duty();              //更新占空比
+   48   1        Timer0_Init();              //定时器0初始化
+   49   1        EA = 1;                     //使能EA总中断
+   50   1      
+   51   1        while (1)
+   52   1        {
+   53   2          Update_duty();            //循环执行占空比更新函数
+   54   2        }
+   55   1      }
+   56          void PWMA_Config(void)
+   57          {
+   58   1        PWMA_PSCRH = (u16)(PWM_PSC >> 8);
+C251 COMPILER V5.60.0,  main                                                               01/06/26  19:36:04  PAGE 2   
+
+   59   1        PWMA_PSCRL = (u16)(PWM_PSC);    //119+1=120预分频
+   60   1        
+   61   1        PWMA_CCER1 = 0x00; // 写 CCMRx 前必须先清零 CCERx 关闭通道
+   62   1        PWMA_CCMR1 = 0x60; // 设置 CC1 为 PWMA 输出模式
+   63   1        PWMA_CCER1 = 0x01; // 使能 CC1 CC2通道
+   64   1        
+   65   1        PWMA_CCR1H = (u16)(PWM_DUTY_0 >> 8); // 设置占空比时间 占空比2.5%
+   66   1        PWMA_CCR1L = (u16)(PWM_DUTY_0); 
+   67   1        
+   68   1        PWMA_ARRH = (u16)(PWM_PERIOD >> 8); // 设置PWM周期
+   69   1        PWMA_ARRL = (u16)(PWM_PERIOD); 
+   70   1        
+   71   1        PWMA_ENO = 0x01; // 使能 PWM1P 端口输出
+   72   1        PWMA_BKR = 0x80; // 使能主输出
+   73   1        
+   74   1        PWMA_CR1 = 0x01; // 启动PWM定时器
+   75   1      }
+   76          void Timer0_Isr(void) interrupt 1
+   77          {
+   78   1        B_10ms = 1;
+   79   1        keyscan();
+   80   1      }
+   81          void Timer0_Init(void)  //10毫秒@12.000MHz
+   82          {
+   83   1        AUXR &= 0x7F;         //定时器时钟12T模式
+   84   1        TMOD &= 0xF0;         //设置定时器模式
+   85   1        TL0 = 0xF0;           //设置定时初始值
+   86   1        TH0 = 0xD8;           //设置定时初始值
+   87   1        TF0 = 0;              //清除TF0标志
+   88   1        TR0 = 1;              //定时器0开始计时
+   89   1        ET0 = 1;              //使能定时器0中断
+   90   1      }
+   91          void keyscan()
+   92          {
+   93   1      //--------------------五向开关-左键-------------------------
+   94   1        if(KEY_LEFT == 0)     //左键按下
+   95   1        {
+   96   2          if(B_10ms == 1)     //10毫秒到
+   97   2          {
+   98   3            B_10ms = 0;       //清零10毫秒标志
+   99   3            keydelay_left++;  //左键延时+1（每次10毫秒）
+  100   3          }
+  101   2          if(KEY_LEFT == 0 && keydelay_left == 2) //左键按下，并且计时次数2次（延时去抖时间在10-20毫秒之间）
+  102   2          {
+  103   3            if(angle < 4) angle++;    //角度+1（右转）
+  104   3            dutychange = 1;           //更新占空比标志置1
+  105   3          }
+  106   2        }
+  107   1        if(KEY_LEFT == 1) keydelay_left = 0;      //松开左键后，清零左键计时次数
+  108   1      //--------------------五向开关-右键-------------------------
+  109   1        if(KEY_RIGHT == 0 )   //右键按下
+  110   1        {
+  111   2          if(B_10ms == 1)     //10毫秒到
+  112   2          {
+  113   3            B_10ms = 0;       //清零10毫秒标志
+  114   3            keydelay_right++; //右键延时+1（每次10毫秒）
+  115   3          }
+  116   2          if(KEY_RIGHT == 0 && keydelay_right == 2)   //右键按下，并且计时次数2次（延时去抖时间在10-20毫秒之间）
+  117   2          {
+  118   3            if(angle > 0) angle--;      //角度-（左转）
+  119   3            dutychange = 1;             //更新占空比标志置1
+  120   3          }
+  121   2        }
+  122   1        if(KEY_RIGHT == 1) keydelay_right = 0;    //松开左键后，清零左键计时次数
+  123   1      }
+  124          void Update_duty()                          //更新占空比函数
+C251 COMPILER V5.60.0,  main                                                               01/06/26  19:36:04  PAGE 3   
+
+  125          {
+  126   1      
+  127   1        if(dutychange == 1)                       //更新占空比标志为1时
+  128   1        {
+  129   2          switch(angle)
+  130   2          {
+  131   3            case 0:duty = PWM_DUTY_0;break;       //装载0度占空比到duty变量
+  132   3            case 1:duty = PWM_DUTY_45;break;      //装载45度占空比到duty变量
+  133   3            case 2:duty = PWM_DUTY_90;break;      //装载90度占空比到duty变量
+  134   3            case 3:duty = PWM_DUTY_135;break;     //装载135度占空比到duty变量
+  135   3            case 4:duty = PWM_DUTY_180;break;     //装载180度占空比到duty变量
+  136   3            default:break;
+  137   3          }
+  138   2          PWMA_CCR1H = (u8)(duty >> 8); 
+  139   2          PWMA_CCR1L = duty;                      //重新设置CC1通道占空比
+  140   2      
+  141   2          dutychange = 0;                         //占空比更新标志置1
+  142   2        }
+  143   1      }
+
+
+Module Information          Static   Overlayable
+------------------------------------------------
+  code size            =       474     ------
+  ecode size           =    ------     ------
+  data size            =    ------     ------
+  idata size           =    ------     ------
+  pdata size           =    ------     ------
+  xdata size           =    ------     ------
+  xdata-const size     =    ------     ------
+  edata size           =         5     ------
+  bit size             =         2     ------
+  ebit size            =    ------     ------
+  bitaddressable size  =    ------     ------
+  ebitaddressable size =    ------     ------
+  far data size        =    ------     ------
+  huge data size       =    ------     ------
+  const size           =    ------     ------
+  hconst size          =    ------     ------
+End of Module Information.
+
+
+C251 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)

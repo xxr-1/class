@@ -1,0 +1,63 @@
+{
+  "quality": {
+    "raw_rows": 623025,
+    "extra_columns_removed": [
+      "Unnamed: 4"
+    ],
+    "invalid_rows_removed": 0,
+    "exact_duplicates_removed": 0,
+    "clean_rows": 623025,
+    "cities": 45,
+    "sectors": 5,
+    "date_start": "2019-01-01",
+    "date_end": "2026-07-31",
+    "zero_values": 7442,
+    "missing_city_days": 0,
+    "sha256": "948ed3dfa5ca534f8c0d1381f91462c75a0629d73d96b665d955d34a027dbac8",
+    "iqr_flags_retained": 19971
+  },
+  "full_year": 2025,
+  "annual_total_kt": 2536378.7468138644,
+  "annual_median_kt": 23682.832489999997,
+  "annual_top5": {
+    "Shanghai": 530905.4322439999,
+    "Tokyo": 178850.232706394,
+    "Beijing": 169054.372102,
+    "Chongqing": 162179.70848399997,
+    "Los Angeles": 136164.67061
+  },
+  "sector_shares": {
+    "Power": 0.1964444265476474,
+    "Industry": 0.517707954218386,
+    "Residential": 0.14828062571523165,
+    "Ground Transport": 0.10866871414382936,
+    "Aviation": 0.0288982793749056
+  },
+  "cluster": {
+    "k": 3,
+    "silhouette": 0.38225468052559664,
+    "features": "five sector annual shares",
+    "year": 2025
+  },
+  "prediction": {
+    "city": "Shanghai",
+    "train_end": "2026-06-01",
+    "test_start": "2026-06-02",
+    "test_end": "2026-07-31",
+    "mode": "rolling one-day-ahead; historical actual observations available each day"
+  },
+  "metrics": [
+    {
+      "model": "last_week",
+      "MAE": 76.58306531666669,
+      "RMSE": 93.76685993368629,
+      "R2": -0.8532194576271337
+    },
+    {
+      "model": "random_forest",
+      "MAE": 35.40074687337774,
+      "RMSE": 50.900530890236816,
+      "R2": 0.45389930372882836
+    }
+  ]
+}

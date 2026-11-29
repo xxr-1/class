@@ -1,0 +1,24 @@
+[
+  {
+    "file": "analysis.py",
+    "ast_equal": true,
+    "syntax_ok": true,
+    "new_comment_lines": 387
+  },
+  {
+    "file": "generate_team_report_docx.py",
+    "ast_equal": true,
+    "syntax_ok": true,
+    "new_comment_lines": 128,
+    "report_images": 12,
+    "report_xml_and_relationships_ok": true
+  },
+  {
+    "file": "generate_research_report_docx.py",
+    "ast_equal": true,
+    "syntax_ok": true,
+    "new_comment_lines": 130,
+    "report_images": 8,
+    "report_xml_and_relationships_ok": true
+  }
+]

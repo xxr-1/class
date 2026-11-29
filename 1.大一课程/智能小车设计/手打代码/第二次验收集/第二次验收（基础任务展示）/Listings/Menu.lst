@@ -1,0 +1,220 @@
+C51 COMPILER V9.54   MENU                                                                  05/08/2026 10:21:20 PAGE 1   
+
+
+C51 COMPILER V9.54, COMPILATION OF MODULE MENU
+OBJECT MODULE PLACED IN .\Objects\Menu.obj
+COMPILER INVOKED BY: D:\KEIL_C51\C51\BIN\C51.EXE Menu.c OPTIMIZE(8,SPEED) BROWSE DEBUG OBJECTEXTEND PRINT(.\Listings\Men
+                    -u.lst) TABS(2) OBJECT(.\Objects\Menu.obj)
+
+line level    source
+
+   1          #include "Menu.h"
+   2          #include "OLED.h"
+   3          #include "Graph.h"
+   4          /*
+   5          typedef struct Menu_id
+   6          {
+   7            uc id;
+   8            uc parent_id;
+   9            uc kid_id;
+  10            uc name[7];
+  11            uc kid_num;
+  12            uc value_id;
+  13             
+  14          }Menu_id;
+  15          */
+  16          uc Calc_sign=0;
+  17          uc write_sign=0;
+  18          uc Draw_sign=0;
+  19          xdata uc Menu_value_all[]=
+  20          {
+  21            1,   //Ax3
+  22            2,   //Bx2
+  23            3,   //Cx
+  24            4,   //D
+  25          };
+  26          xdata Menu_id Menu_all[]=
+  27          {
+  28            {Menu,Menu,Calc,"Menu",2,-1},
+  29            {Calc,Menu,Calc_in,"Calc",1,-1},
+  30            {Func,Menu,PF,"Func",1,-1},
+  31            {Calc_in,Calc,Calc_in,"Calc.",0,-1},
+  32            {PF,Func,Ax3,"PF",5,-1},
+  33            {Ax3,PF,Ax3,"Ax**3",0,Ax3_value},
+  34            {Bx2,PF,Bx2,"Bx**2",0,Bx2_value},
+  35            {Cx,PF,Cx,"Cx",0,Cx_value},
+  36            {D,PF,D,"D",0,D_value},
+  37            {Draw,PF,Draw,"Draw",0,-1},
+  38            
+  39          };
+  40          
+  41          uc menu_current=Calc,menu_parent=Menu;
+  42          void Menu_next(void)
+  43          {
+  44   1        if(Draw_sign)
+  45   1        {
+  46   2          return;
+  47   2        }
+  48   1        if(write_sign==0)
+  49   1        {
+  50   2          OLED_ShowChar(menu_current-Menu_all[menu_parent].kid_id+1,1,' ');
+  51   2          if(menu_current==Menu_all[menu_parent].kid_id+Menu_all[menu_parent].kid_num-1)
+  52   2          {
+  53   3            menu_current=Menu_all[menu_parent].kid_id;
+  54   3          }
+C51 COMPILER V9.54   MENU                                                                  05/08/2026 10:21:20 PAGE 2   
+
+  55   2          else
+  56   2          {
+  57   3            menu_current+=1;
+  58   3          }
+  59   2          Menu_Show();
+  60   2        }
+  61   1      }
+  62          void Menu_setvalue(unsigned char x)
+  63          {
+  64   1        Menu_value_all[Menu_all[menu_current].value_id]=x;
+  65   1        OLED_ShowString(menu_current-Menu_all[menu_parent].kid_id+1,19,"  ");
+  66   1        Menu_Show();
+  67   1      }
+  68          
+  69          void Menu_Before(void)
+  70          {
+  71   1        if(Draw_sign)
+  72   1        {
+  73   2          return;
+  74   2        }
+  75   1        if(write_sign==0)
+  76   1        {
+  77   2          OLED_ShowChar(menu_current-Menu_all[menu_parent].kid_id+1,1,' ');
+  78   2          if(menu_current==Menu_all[menu_parent].kid_id)
+  79   2          {
+  80   3            menu_current=Menu_all[menu_parent].kid_id+Menu_all[menu_parent].kid_num-1;
+  81   3          }
+  82   2          else
+  83   2          {
+  84   3            menu_current--;
+  85   3          }
+  86   2          Menu_Show();
+  87   2        }
+  88   1      }
+  89          volatile uc key_try=0;
+  90          void Menu_High(void)
+  91          {
+  92   1        if(Draw_sign==1)
+  93   1        {
+  94   2          Draw_sign=0;
+  95   2          OLED_Clear();
+  96   2          Menu_Show();
+  97   2          return;
+  98   2        }
+  99   1        if(write_sign==0)
+ 100   1        {
+ 101   2          if(menu_parent==Menu)
+ 102   2          {
+ 103   3            menu_current=Calc;
+ 104   3          }
+ 105   2          else
+ 106   2          {
+ 107   3            if(menu_current==Calc_in)
+ 108   3            {
+ 109   4              Calc_sign=0;
+ 110   4            }
+ 111   3            menu_current=menu_parent;
+ 112   3            menu_parent=Menu_all[menu_current].parent_id;
+ 113   3          } 
+ 114   2          OLED_Clear();
+ 115   2          Menu_Show();
+ 116   2        }
+C51 COMPILER V9.54   MENU                                                                  05/08/2026 10:21:20 PAGE 3   
+
+ 117   1        else
+ 118   1        {
+ 119   2          write_sign=0;
+ 120   2          OLED_ShowChar(menu_current-Menu_all[menu_parent].kid_id+1,1,' ');
+ 121   2          Menu_Show();
+ 122   2        }
+ 123   1      }
+ 124          void Menu_Low(void)
+ 125          {
+ 126   1        if(Draw_sign)
+ 127   1        {
+ 128   2          return;
+ 129   2        }
+ 130   1        if(!write_sign)
+ 131   1        {
+ 132   2          if(Menu_all[menu_current].value_id!=-1)
+ 133   2          {
+ 134   3            write_sign=1;
+ 135   3            OLED_ShowChar(menu_current-Menu_all[menu_parent].kid_id+1,1,' ');
+ 136   3            Menu_Show();
+ 137   3            return ;
+ 138   3          }
+ 139   2          else
+ 140   2          {
+ 141   3            if(menu_current==Draw)
+ 142   3            {
+ 143   4              OLED_Clear();
+ 144   4              Draw_sign=1;
+ 145   4      //        Menu_Show();
+ 146   4              Graph_Draw(Power_func);
+ 147   4              return;
+ 148   4            }
+ 149   3            if(menu_current==Calc)
+ 150   3            {
+ 151   4              Calc_sign=1;
+ 152   4            }
+ 153   3            if(menu_current==Menu_all[menu_current].kid_id)
+ 154   3            {
+ 155   4              return ;
+ 156   4            }
+ 157   3            menu_current=Menu_all[menu_current].kid_id;
+ 158   3            menu_parent=Menu_all[menu_current].parent_id;
+ 159   3          }
+ 160   2          OLED_Clear();
+ 161   2          Menu_Show();
+ 162   2        }
+ 163   1        else
+ 164   1        {
+ 165   2          write_sign=0;
+ 166   2          OLED_ShowChar(menu_current-Menu_all[menu_parent].kid_id+1,1,' ');
+ 167   2          Menu_Show();
+ 168   2        }
+ 169   1      }
+ 170          void Menu_Show(void)
+ 171          {
+ 172   1        uc i;
+ 173   1        uc menu_temp=Menu_all[menu_parent].kid_id;
+ 174   1        for(i=0;i<Menu_all[menu_parent].kid_num;i++)
+ 175   1        {
+ 176   2          if(menu_temp+i==menu_current)
+ 177   2          {
+ 178   3            OLED_ShowChar(i+1,1,'>');
+C51 COMPILER V9.54   MENU                                                                  05/08/2026 10:21:20 PAGE 4   
+
+ 179   3            if(write_sign)
+ 180   3            {
+ 181   4              OLED_ShowChar(i+1,1,'<');
+ 182   4            }
+ 183   3          }
+ 184   2          if(Menu_all[menu_temp+i].value_id!=-1)
+ 185   2          {
+ 186   3            OLED_ShowNum(i+1,19,Menu_value_all[Menu_all[menu_temp+i].value_id]);
+ 187   3          }
+ 188   2          OLED_ShowString(i+1,2,Menu_all[menu_temp+i].name);
+ 189   2        }
+ 190   1      }
+
+
+MODULE INFORMATION:   STATIC OVERLAYABLE
+   CODE SIZE        =    640    ----
+   CONSTANT SIZE    =      3    ----
+   XDATA SIZE       =    124    ----
+   PDATA SIZE       =   ----    ----
+   DATA SIZE        =      6       2
+   IDATA SIZE       =   ----    ----
+   BIT SIZE         =   ----    ----
+END OF MODULE INFORMATION.
+
+
+C51 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)

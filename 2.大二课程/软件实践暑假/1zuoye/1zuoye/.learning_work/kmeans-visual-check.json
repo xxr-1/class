@@ -1,0 +1,26 @@
+{
+  "passed": true,
+  "widths": [
+    736,
+    360
+  ],
+  "themes": [
+    "light",
+    "dark"
+  ],
+  "K": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "K2labels": [
+    0,
+    0,
+    0,
+    1,
+    1,
+    1
+  ],
+  "K2inertia": 4
+}

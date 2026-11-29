@@ -1,0 +1,227 @@
+{
+  "provenance": "特征由当前 analysis.py 原函数计算；簇编号来自现有 outputs/聚类结果.csv，并非本次重新拟合。",
+  "shape": [
+    45,
+    9
+  ],
+  "columns": [
+    "total",
+    "daily_avg",
+    "daily_std",
+    "share_Aviation",
+    "share_Ground Transport",
+    "share_Industry",
+    "share_Power",
+    "share_Residential",
+    "growth"
+  ],
+  "means": {
+    "total": 425783.0498474195,
+    "daily_avg": 30.753560841272627,
+    "daily_std": 33.70928957756018,
+    "share_Aviation": 0.04532868115274338,
+    "share_Ground Transport": 0.1689873122825801,
+    "share_Industry": 0.41334993046707363,
+    "share_Power": 0.150455985402499,
+    "share_Residential": 0.221878090695104,
+    "growth": -0.033701998712177286
+  },
+  "population_std": {
+    "total": 657355.9478294584,
+    "daily_avg": 47.47966398190381,
+    "daily_std": 74.74527172629882,
+    "share_Aviation": 0.039120441087825794,
+    "share_Ground Transport": 0.09202043069957158,
+    "share_Industry": 0.16574299747390586,
+    "share_Power": 0.14518668015141736,
+    "share_Residential": 0.12380960224747249,
+    "growth": 0.09073310912448146
+  },
+  "examples": {
+    "Amsterdam": {
+      "raw": {
+        "total": 98791.753222,
+        "daily_avg": 7.1355545844709285,
+        "daily_std": 6.5708222438877835,
+        "share_Aviation": 0.13580726480125105,
+        "share_Ground Transport": 0.1489064825779816,
+        "share_Industry": 0.5325649953976479,
+        "share_Power": 0.0173674090806389,
+        "share_Residential": 0.16535384814248053,
+        "growth": -0.07794884733868782
+      },
+      "standardized": {
+        "total": -0.4974341491928704,
+        "daily_avg": -0.4974341491928705,
+        "daily_std": -0.3630793855837149,
+        "share_Aviation": 2.312821152639417,
+        "share_Ground Transport": -0.21822142704546127,
+        "share_Industry": 0.7192766315774105,
+        "share_Power": -0.9166720816472974,
+        "share_Residential": -0.4565416698427152,
+        "growth": -0.4876593456728787
+      },
+      "saved_cluster": 1
+    },
+    "Beijing": {
+      "raw": {
+        "total": 1266441.325965,
+        "daily_avg": 91.47282961105093,
+        "daily_std": 108.31650956729328,
+        "share_Aviation": 0.02124127215250353,
+        "share_Ground Transport": 0.12158545322474378,
+        "share_Industry": 0.6582207054596999,
+        "share_Power": 0.14335919010038492,
+        "share_Residential": 0.0555933790626679,
+        "growth": 0.024838113349764393
+      },
+      "standardized": {
+        "total": 1.2788479040820626,
+        "daily_avg": 1.2788479040820628,
+        "daily_std": 0.9981530371971722,
+        "share_Aviation": -0.6157243714651216,
+        "share_Ground Transport": -0.5151232035915368,
+        "share_Industry": 1.4774124923810315,
+        "share_Power": -0.04888048472981625,
+        "share_Residential": -1.3430679738398943,
+        "growth": 0.6451901916160225
+      },
+      "saved_cluster": 0
+    },
+    "Shanghai": {
+      "raw": {
+        "total": 4020667.3146297,
+        "daily_avg": 290.405728756208,
+        "daily_std": 496.3329908477187,
+        "share_Aviation": 0.005368027716734326,
+        "share_Ground Transport": 0.034239637494772164,
+        "share_Industry": 0.8781800153304129,
+        "share_Power": 0.06299739570055125,
+        "share_Residential": 0.01921492375752936,
+        "growth": 0.01258695133071889
+      },
+      "standardized": {
+        "total": 5.468702727422377,
+        "daily_avg": 5.468702727422377,
+        "daily_std": 6.189337339814449,
+        "share_Aviation": -1.0214775785962378,
+        "share_Ground Transport": -1.4643234525573166,
+        "share_Industry": 2.804523219368715,
+        "share_Power": -0.6023871446797727,
+        "share_Residential": -1.6368937728471855,
+        "growth": 0.5101660296837174
+      },
+      "saved_cluster": 2
+    },
+    "Oslo": {
+      "raw": {
+        "total": 15595.3957655,
+        "daily_avg": 1.1264280076200794,
+        "daily_std": 1.7946631160316373,
+        "share_Aviation": 0.02793430275515889,
+        "share_Ground Transport": 0.0668855428156271,
+        "share_Industry": 0.825885887326634,
+        "share_Power": 0.004129097239228378,
+        "share_Residential": 0.07516516986335148,
+        "growth": 0.07748112716902442
+      },
+      "standardized": {
+        "total": -0.6239962617457548,
+        "daily_avg": -0.623996261745755,
+        "daily_std": -0.42697853288155896,
+        "share_Aviation": -0.4446365611914736,
+        "share_Ground Transport": -1.1095554399250205,
+        "share_Industry": 2.489009871590557,
+        "share_Power": -1.0078533926849496,
+        "share_Residential": -1.184988225214556,
+        "growth": 1.2253864874030032
+      },
+      "saved_cluster": 0
+    }
+  },
+  "clusters": {
+    "0": [
+      "Beijing",
+      "Chengdu",
+      "Hangzhou",
+      "Chongqing",
+      "Jinan",
+      "Nanjing",
+      "Qingdao",
+      "Oslo"
+    ],
+    "1": [
+      "Istanbul",
+      "Copenhagen",
+      "Bogota",
+      "New Delhi",
+      "Melbourne",
+      "Mexico City",
+      "Bangkok",
+      "Cape Town",
+      "Nice",
+      "Sydney",
+      "Washington",
+      "Seattle",
+      "Santiago",
+      "Rome",
+      "Madrid",
+      "Amsterdam",
+      "Stockholm"
+    ],
+    "2": [
+      "Shanghai"
+    ],
+    "3": [
+      "Chicago",
+      "Helsinki",
+      "Barcelona",
+      "Houston",
+      "Lyon",
+      "Berlin",
+      "Osaka",
+      "New York",
+      "Moscow",
+      "Munich",
+      "Milan",
+      "Los Angeles",
+      "Marseille",
+      "Miami",
+      "London",
+      "Seoul",
+      "Paris",
+      "San Francisco",
+      "Tokyo"
+    ]
+  },
+  "cluster_shares": {
+    "0": {
+      "Aviation": 0.015232331596335956,
+      "Ground Transport": 0.09802405799671034,
+      "Industry": 0.6090249155929157,
+      "Power": 0.21922219245250743,
+      "Residential": 0.05849650236153045
+    },
+    "1": {
+      "Aviation": 0.05951008147955225,
+      "Ground Transport": 0.24645534820704953,
+      "Industry": 0.35835574845336543,
+      "Power": 0.08477532378752436,
+      "Residential": 0.25090349807250834
+    },
+    "2": {
+      "Aviation": 0.005368027716734326,
+      "Ground Transport": 0.034239637494772164,
+      "Industry": 0.8781800153304129,
+      "Power": 0.06299739570055125,
+      "Residential": 0.01921492375752936
+    },
+    "3": {
+      "Aviation": 0.03225148954679394,
+      "Ground Transport": 0.11001993036270889,
+      "Industry": 0.3183828604120192,
+      "Power": 0.2739413888866686,
+      "Residential": 0.26540433079180936
+    }
+  }
+}

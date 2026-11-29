@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+data/raw/metroData_InOutFlow.csv
+data/raw/metroData_ODFlow.csv
+data/raw/demo_InOutFlow.csv
+reference-metroflow/
+outputs/*
+!outputs/.gitkeep

@@ -1,0 +1,35 @@
+{
+    "cas_login": {
+        "username": "25061815",
+        "password": "Wpq060804",
+        "dingDingQrLoginEnabled": "0",
+        "level": "0"
+    },
+    "newjw_login": {
+        "username": "25061815",
+        "password": "wpq060804",
+        "level": "1"
+    },
+    "cookies": {
+        "JSESSIONID": "3A97FF829B431193346A176DBB5DA728",
+        "route": "a9696471ea859b5a21858351240323d1",
+        "enabled": "1"
+    },
+    "time": {
+        "XueNian": "2026",
+        "XueQi": "1"
+    },
+    "course": {},
+    "wait_course": {
+        "interval": 9,
+        "enabled": "0"
+    },
+    "smtp_email": {
+        "host": "smtp.qq.com",
+        "username": "...@qq.com",
+        "password": "xxxxxxxx",
+        "to": "...@qq.com",
+        "enabled": "0"
+    },
+    "start_time": "2026-07-03 13:00:00"
+}

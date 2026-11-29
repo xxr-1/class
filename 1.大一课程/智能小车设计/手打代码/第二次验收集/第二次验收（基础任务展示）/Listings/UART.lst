@@ -1,0 +1,80 @@
+C51 COMPILER V9.54   UART                                                                  05/08/2026 10:21:20 PAGE 1   
+
+
+C51 COMPILER V9.54, COMPILATION OF MODULE UART
+OBJECT MODULE PLACED IN .\Objects\UART.obj
+COMPILER INVOKED BY: D:\KEIL_C51\C51\BIN\C51.EXE UART.c OPTIMIZE(8,SPEED) BROWSE DEBUG OBJECTEXTEND PRINT(.\Listings\UAR
+                    -T.lst) TABS(2) OBJECT(.\Objects\UART.obj)
+
+line level    source
+
+   1          #include <REGX52.H>
+   2          #include "OLED.h"
+   3          void UART_Init(void)
+   4          {
+   5   1        SCON=0x50;
+   6   1        PCON|=0x80;
+   7   1        
+   8   1        TMOD=(TMOD&0x0F)|0x20;
+   9   1        TH1=TH2=0xF4;
+  10   1        ET1=0;
+  11   1        TR1=1;
+  12   1        EA=1;
+  13   1        ES=0;
+  14   1        
+  15   1      }
+  16          void UART_SendByte(unsigned char x)
+  17          {
+  18   1        SBUF=x;
+  19   1        while(TI==0);
+  20   1        TI=0;
+  21   1      }
+  22          void UART_SendFinish(void)
+  23          {
+  24   1      //  UART_SendByte('\r');
+  25   1        UART_SendByte('\n');  
+  26   1      }
+  27          void UART_SendByte_V(unsigned char x)
+  28          {
+  29   1        UART_SendByte(x);
+  30   1        UART_SendFinish();
+  31   1      }
+  32          void UART_SendNum(long x)
+  33          {
+  34   1        unsigned char i;
+  35   1        unsigned char Length=1;
+  36   1        unsigned char sign;
+  37   1        if(x<0)   
+  38   1        {
+  39   2          sign=0;
+  40   2          x=-x;
+  41   2        }
+  42   1        else    {sign=1;}
+  43   1        while(OLED_Pow(10,Length)<=x)
+  44   1        {
+  45   2            Length++;
+  46   2        }
+  47   1        if(sign==0)   {UART_SendByte('-');}
+  48   1        else    UART_SendByte('+');
+  49   1        for(i=0;i<Length;i++)
+  50   1        {
+  51   2          UART_SendByte((x/OLED_Pow(10,Length-i-1)%10)+'0');
+  52   2        }
+  53   1        UART_SendFinish();
+  54   1      }
+C51 COMPILER V9.54   UART                                                                  05/08/2026 10:21:20 PAGE 2   
+
+
+
+MODULE INFORMATION:   STATIC OVERLAYABLE
+   CODE SIZE        =    184    ----
+   CONSTANT SIZE    =   ----    ----
+   XDATA SIZE       =   ----    ----
+   PDATA SIZE       =   ----    ----
+   DATA SIZE        =   ----       7
+   IDATA SIZE       =   ----    ----
+   BIT SIZE         =   ----    ----
+END OF MODULE INFORMATION.
+
+
+C51 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)

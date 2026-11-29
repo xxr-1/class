@@ -1,0 +1,134 @@
+C51 COMPILER V9.54   PC                                                                    05/08/2026 10:30:30 PAGE 1   
+
+
+C51 COMPILER V9.54, COMPILATION OF MODULE PC
+OBJECT MODULE PLACED IN .\Objects\PC.obj
+COMPILER INVOKED BY: D:\KEIL_C51\C51\BIN\C51.EXE PC.c OPTIMIZE(8,SPEED) BROWSE DEBUG OBJECTEXTEND PRINT(.\Listings\PC.ls
+                    -t) TABS(2) OBJECT(.\Objects\PC.obj)
+
+line level    source
+
+   1          //#include "Key.h"
+   2          //#include "PC.h"
+   3          //#include "OLED.h"
+   4          ////PC_list[];
+   5          //// + - 优先级为1 
+   6          //// * / 优先级为2
+   7          //// ( 优先级为0
+   8          //idata int PC_list_num[10];
+   9          //idata unsigned char PC_list_sym[10];
+  10          //unsigned char PC_num_long=0;
+  11          //unsigned char PC_sym_long=0;
+  12          //unsigned char PC_Priority(unsigned char x)
+  13          //{
+  14          //  switch(x)
+  15          //  {
+  16          //    case '+':
+  17          //      return 1;
+  18          //    case '-':
+  19          //      return 1;
+  20          //    case '*':
+  21          //      return 2;
+  22          //    case '/':
+  23          //      return 2;
+  24          //    case '(':
+  25          //      return 0;
+  26          //  }
+  27          //  return 0;
+  28          //}
+  29          //int PC_Calc_One(int a,int b,unsigned char op)
+  30          //{
+  31          //  switch(op)
+  32          //  {
+  33          //    case '+':
+  34          //      return a+b;
+  35          //    case '-':
+  36          //      return a-b;
+  37          //    case '*':
+  38          //      return a*b;
+  39          //    case '/':
+  40          //      return a/b;
+  41          //  }
+  42          //  return 0;
+  43          //}
+  44          //void PC_Calc(void)
+  45          //{
+  46          //  unsigned char i;
+  47          //  idata int PC_num_temp=0;
+  48          //  PC_num_long=0;
+  49          //  PC_sym_long=0;
+  50          //  PC_list_num[0]=0;
+  51          //  for(i=0;i<PC_Long;i++)
+  52          //  {
+  53          //    if(PC_list[i]>='0'&&PC_list[i]<='9')
+  54          //    {
+C51 COMPILER V9.54   PC                                                                    05/08/2026 10:30:30 PAGE 2   
+
+  55          //      while(PC_list[i]>='0'&&PC_list[i]<='9')
+  56          //      {
+  57          //        PC_num_temp=PC_num_temp*10+(PC_list[i]-'0');
+  58          //        i++;
+  59          //      }
+  60          //      i--;
+  61          //      PC_list_num[PC_num_long++]=PC_num_temp;
+  62          //      PC_num_temp=0;    
+  63          //    }
+  64          //    else
+  65          //    {
+  66          //      if(PC_list[i]=='(')
+  67          //      {
+  68          //        PC_list_sym[PC_sym_long++]='(';
+  69          //      }
+  70          //      else if(PC_list[i]==')')
+  71          //      {
+  72          //        while(PC_list_sym[PC_sym_long-1]!='(')
+  73          //        {
+  74          //          PC_sym_long--;
+  75          //          PC_list_num[PC_num_long-2]=PC_Calc_One(PC_list_num[PC_num_long-2],PC_list_num[PC_num_long-1],PC_lis
+             -t_sym[PC_sym_long]);
+  76          //          PC_num_long--;
+  77          //        }
+  78          //        PC_sym_long--;
+  79          //      }
+  80          //      else
+  81          //      {
+  82          //        PC_list_sym[PC_sym_long]=PC_list[i];
+  83          //        PC_sym_long++;
+  84          //        while(PC_Priority(PC_list_sym[PC_sym_long-2])>=PC_Priority(PC_list[i])&&PC_sym_long>=2)
+  85          //        {
+  86          //          PC_sym_long--;
+  87          //          PC_num_long--;
+  88          //          PC_list_num[PC_num_long-1]=PC_Calc_One(PC_list_num[PC_num_long-1],PC_list_num[PC_num_long],PC_list_
+             -sym[PC_sym_long-1]);
+  89          //          PC_list_sym[PC_sym_long-1]=PC_list[i];
+  90          //        }
+  91          //        
+  92          //      }   
+  93          //    }
+  94          //  }
+  95          //  while(PC_sym_long>=1)
+  96          //  {
+  97          //    PC_num_long--;
+  98          //    PC_list_num[PC_num_long-1]=PC_Calc_One(PC_list_num[PC_num_long-1],PC_list_num[PC_num_long],PC_list_sym
+             -[PC_sym_long-1]);
+  99          //    PC_sym_long--;
+ 100          //  }
+ 101          //  OLED_ShowString(8,1,"        ");
+ 102          //  OLED_ShowNum(8,1,PC_list_num[0]);
+ 103          //}
+
+
+MODULE INFORMATION:   STATIC OVERLAYABLE
+   CODE SIZE        =   ----    ----
+   CONSTANT SIZE    =   ----    ----
+   XDATA SIZE       =   ----    ----
+   PDATA SIZE       =   ----    ----
+   DATA SIZE        =   ----    ----
+   IDATA SIZE       =   ----    ----
+   BIT SIZE         =   ----    ----
+C51 COMPILER V9.54   PC                                                                    05/08/2026 10:30:30 PAGE 3   
+
+END OF MODULE INFORMATION.
+
+
+C51 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)

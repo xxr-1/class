@@ -1,0 +1,7 @@
+2026/07/03 10:28:16.866582 [INFO] 访问该地址编辑配置: http://localhost:6689
+2026/07/03 10:28:16.867088 [INFO] 按下Enter继续，或在web界面编辑配置文件...
+2026/07/03 10:28:17.351445 [INFO] Notice！: 有新版本 v1.4.8 可用，当前版本 v1.4.7
+2026/07/03 10:28:17.355018 [INFO] 
+Notice！: 更新内容: - [fix: 优化Info](https://github.com/cr4n5/HDU-KillCourse/commit/a3a04aaca9431e989ab9c6062362794373aafc3d)
+- [fix: Add User-Agent](https://github.com/cr4n5/HDU-KillCourse/commit/12885927ff8ab46705256dcc4746dd85f017a96b)
+- [fix: sso登陆重定向](https://github.com/cr4n5/HDU-KillCourse/commit/9dd5b048dc0e3560b12f8dd42bdb6c7b7bab90b7)

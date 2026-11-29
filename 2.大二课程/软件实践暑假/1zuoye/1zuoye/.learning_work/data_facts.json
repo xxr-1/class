@@ -1,0 +1,42 @@
+{
+  "rows": 623025,
+  "cities": 45,
+  "sectors": 5,
+  "dates": 2769,
+  "min_date": "2019-01-01 00:00:00",
+  "max_date": "2026-07-31 00:00:00",
+  "invalid_dates": 0,
+  "invalid_values": 0,
+  "negative": 0,
+  "duplicates": 0,
+  "city_department_date_duplicates": 0,
+  "record_mean": 30.753560841272623,
+  "sample_total": 19160237.243133876,
+  "china_cities": [
+    "Beijing",
+    "Chengdu",
+    "Chongqing",
+    "Hangzhou",
+    "Jinan",
+    "Nanjing",
+    "Qingdao",
+    "Shanghai"
+  ],
+  "sector_share": {
+    "Aviation": 2.4552321154389505,
+    "Ground Transport": 10.42932798624031,
+    "Industry": 52.11275087164239,
+    "Power": 19.560666355864406,
+    "Residential": 15.442022670813948
+  },
+  "months": 91,
+  "city_record_counts": [
+    13845
+  ],
+  "top_city": {
+    "Shanghai": 4020667.3146297,
+    "Tokyo": 1420267.044866205,
+    "Beijing": 1266441.325965
+  },
+  "china_count_actual": 8
+}

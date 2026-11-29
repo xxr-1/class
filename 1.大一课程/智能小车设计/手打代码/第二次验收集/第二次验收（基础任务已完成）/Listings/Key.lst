@@ -1,0 +1,395 @@
+C51 COMPILER V9.54   KEY                                                                   05/08/2026 11:19:55 PAGE 1   
+
+
+C51 COMPILER V9.54, COMPILATION OF MODULE KEY
+OBJECT MODULE PLACED IN .\Objects\Key.obj
+COMPILER INVOKED BY: D:\KEIL_C51\C51\BIN\C51.EXE Key.c OPTIMIZE(8,SPEED) BROWSE DEBUG OBJECTEXTEND PRINT(.\Listings\Key.
+                    -lst) TABS(2) OBJECT(.\Objects\Key.obj)
+
+line level    source
+
+   1          #include <REGX52.H>
+   2          #include "OLED.h"
+   3          #include "PC.h"
+   4          #include "Menu.h"
+   5          #include "Key.h"
+   6          #include "Graph.h"
+   7          #include "UART.h"
+   8          #define Mode_Graph   0
+   9          #define Mode_PC      0
+  10          int Time_Count=0;
+  11          int key_num=0;
+  12          unsigned char Mode;
+  13          char UART_sign=-1;
+  14          idata unsigned char s[5][5];
+  15          xdata unsigned char key_sign[5][5];  //执行操作标志位
+  16          idata unsigned char is[5];
+  17          xdata unsigned char ikey_sign[5];
+  18          unsigned char xdata PC_list[40]="";
+  19          unsigned char PC_Long=0;
+  20          unsigned char Ikey_Check_One(unsigned char x)
+  21          {
+  22   1        switch(x)
+  23   1        {
+  24   2          case 1:
+  25   2            if(P3_1==0)    return 1;
+  26   2            break;
+  27   2          case 2:
+  28   2            if(P3_0==0)    return 1;
+  29   2            break;
+  30   2          case 3:
+  31   2            if(P3_2==0)    return 1;
+  32   2            break;
+  33   2          case 4:
+  34   2            if(P3_3==0)    return 1;
+  35   2            break;
+  36   2      
+  37   2        }
+  38   1        return 0;
+  39   1      }
+  40          unsigned char Key_Check_One(unsigned char x)
+  41          {
+  42   1        switch(x)
+  43   1        {
+  44   2          case 1:
+  45   2            if(P1_7==0)   return 1;
+  46   2            break;
+  47   2          case 2:
+  48   2            if(P1_6==0)    return 1;
+  49   2            break;
+  50   2          case 3:
+  51   2            if(P1_5==0)    return 1;
+  52   2            break;
+  53   2          case 4:
+  54   2            if(P1_4==0)    return 1;
+C51 COMPILER V9.54   KEY                                                                   05/08/2026 11:19:55 PAGE 2   
+
+  55   2            break;
+  56   2        }
+  57   1        return 0; 
+  58   1      }
+  59          void Ikey_Process(void)
+  60          {
+  61   1        unsigned char i;
+  62   1        for(i=1;i<=4;i++)
+  63   1        {
+  64   2          if(ikey_sign[i]==1)
+  65   2          {
+  66   3            ikey_sign[i]=0;
+  67   3            switch(i)
+  68   3            {
+  69   4              case 1:
+  70   4                if(!Calc_sign)
+  71   4                {
+  72   5                  Menu_Before();
+  73   5                }
+  74   4                break;
+  75   4              case 2:
+  76   4                if(!Calc_sign)
+  77   4                {
+  78   5                  Menu_Next();
+  79   5                }
+  80   4                break;
+  81   4              case 3:
+  82   4                if(Calc_sign==1)
+  83   4                {
+  84   5      //            PC_Calc();
+  85   5                }
+  86   4                else 
+  87   4                {
+  88   5                  Menu_Low();
+  89   5                }
+  90   4                break;
+  91   4              case 4:
+  92   4                if(Calc_sign)
+  93   4                {
+  94   5                  PC_Clear();
+  95   5                }
+  96   4                Menu_High();
+  97   4                break;        
+  98   4            }
+  99   3          }
+ 100   2        }
+ 101   1      }
+ 102          void Key_Process(void)
+ 103          {
+ 104   1        unsigned char i,j;
+ 105   1        for(i=1;i<=4;i++)
+ 106   1        {
+ 107   2          for(j=1;j<=4;j++)
+ 108   2          {
+ 109   3            if(key_sign[i][j]==1)
+ 110   3            {
+ 111   4              key_sign[i][j]=0;
+ 112   4      //        UART_SendByte_V((j-1)*4+i-1+'0');
+ 113   4              UART_sign=(j-1)*4+i-1;
+ 114   4      //数字键
+ 115   4              if((i<=3&&j<=3)||(i==2&&j==4))
+ 116   4              {
+C51 COMPILER V9.54   KEY                                                                   05/08/2026 11:19:55 PAGE 3   
+
+ 117   5                if(i==2&&j==4)
+ 118   5                {
+ 119   6                  if(Calc_sign)
+ 120   6                  {
+ 121   7                    PC_list[PC_Long++]='0';
+ 122   7                  }
+ 123   6                  else if(write_sign)
+ 124   6                  {
+ 125   7                    Menu_setvalue(0);
+ 126   7                    return;
+ 127   7                  }
+ 128   6                }
+ 129   5                else 
+ 130   5                {
+ 131   6                  if(Calc_sign)
+ 132   6                  {
+ 133   7                    PC_list[PC_Long]=(j-1)*3+i+'0';    //i为列
+ 134   7                    PC_Long++;
+ 135   7                  }
+ 136   6                  else if(write_sign)
+ 137   6                  {
+ 138   7                    Menu_setvalue((j-1)*3+i);
+ 139   7                  }
+ 140   6                }
+ 141   5                //0->1  1时有一个数字     21有21个  22超了
+ 142   5              }
+ 143   4      //后退键
+ 144   4              else if (i==1&&j==4&&PC_Long>=1)
+ 145   4              {
+ 146   5                PC_list[PC_Long-1]='\0';
+ 147   5                OLED_ShowChar((PC_Long-1)/21+2,(PC_Long-1)%21+1,' ');
+ 148   5                PC_Long--;
+ 149   5              }
+ 150   4      //符号键
+ 151   4              else 
+ 152   4              {
+ 153   5                if(i==4&&j==1)
+ 154   5                {
+ 155   6                  PC_list[PC_Long]='+';
+ 156   6                  PC_Long++;
+ 157   6                }
+ 158   5                else if(i==4&&j==2)
+ 159   5                {
+ 160   6                  PC_list[PC_Long]='-';
+ 161   6                  PC_Long++;
+ 162   6                }
+ 163   5                else if(i==4&&j==3)
+ 164   5                {
+ 165   6                  PC_list[PC_Long]='*';
+ 166   6                  PC_Long++;
+ 167   6                }
+ 168   5                else if(i==4&&j==4)
+ 169   5                {
+ 170   6                  PC_list[PC_Long]='/';
+ 171   6                  PC_Long++;
+ 172   6                }
+ 173   5                else if(i==3&&j==4)
+ 174   5                {
+ 175   6                  PC_list[PC_Long]='(';
+ 176   6                  PC_Long++;
+ 177   6                }
+ 178   5      //          else if(i==2&&j==4)
+C51 COMPILER V9.54   KEY                                                                   05/08/2026 11:19:55 PAGE 4   
+
+ 179   5      //          {
+ 180   5      //            PC_list[PC_Long]='(';
+ 181   5      //            PC_Long++;
+ 182   5      //          }     
+ 183   5              }
+ 184   4              OLED_ShowLongString(2,1,PC_list);
+ 185   4            }
+ 186   3            else if(key_sign[i][j]==2)
+ 187   3            {
+ 188   4              key_sign[i][j]=0;
+ 189   4              if(i==3&&j==4)
+ 190   4              {
+ 191   5                PC_list[PC_Long++]=')';
+ 192   5              }
+ 193   4              OLED_ShowLongString(2,1,PC_list);       
+ 194   4            }
+ 195   3          }
+ 196   2        }
+ 197   1      }
+ 198          void Ikey_Check(void)
+ 199          {
+ 200   1        unsigned char i;
+ 201   1        for(i=1;i<5;i++)
+ 202   1        {
+ 203   2          if(is[i]==0)
+ 204   2          {
+ 205   3            if(Ikey_Check_One(i)==1)
+ 206   3            {
+ 207   4              is[i]=1;
+ 208   4            }
+ 209   3          }
+ 210   2          else if(is[i]==1)
+ 211   2          {
+ 212   3            if(Ikey_Check_One(i)==0)
+ 213   3            {
+ 214   4              is[i]=0;
+ 215   4              ikey_sign[i]=1;
+ 216   4            }
+ 217   3          }
+ 218   2          
+ 219   2        }
+ 220   1      }
+ 221          unsigned char Key_Double_Check(unsigned char i,unsigned char j)
+ 222          {
+ 223   1        if(i==3&&j==4)
+ 224   1        {
+ 225   2          return 1;
+ 226   2        }
+ 227   1        else {return 0;}
+ 228   1      }
+ 229          unsigned char Key_Time=0; 
+ 230          //状态机   0 未启动    1  按键按下     2 长按     3 双击   4 状态残留 
+ 231          void Key_Check_In(unsigned char i)
+ 232          {
+ 233   1        unsigned char j;
+ 234   1        for(j=1;j<=4;j++)    //i为列
+ 235   1          {
+ 236   2            if(s[i][j]==0)
+ 237   2            {
+ 238   3              if(Key_Check_One(j))
+ 239   3              {
+ 240   4                s[i][j]=1;
+C51 COMPILER V9.54   KEY                                                                   05/08/2026 11:19:55 PAGE 5   
+
+ 241   4                Key_Time=500;
+ 242   4              }
+ 243   3            }
+ 244   2            
+ 245   2            else if(s[i][j]==1)
+ 246   2            {
+ 247   3              if(!Key_Check_One(j))
+ 248   3              {
+ 249   4                if(Key_Double_Check(i,j))
+ 250   4                {
+ 251   5                  s[i][j]=4;
+ 252   5                  Key_Time=200;   
+ 253   5                }
+ 254   4                else
+ 255   4                {
+ 256   5                  key_sign[i][j]=1;
+ 257   5                  s[i][j]=0;
+ 258   5                }
+ 259   4              }
+ 260   3              else if(Key_Time==0)
+ 261   3              {
+ 262   4                s[i][j]=2;
+ 263   4                Key_Time=100;
+ 264   4              }
+ 265   3            }
+ 266   2            
+ 267   2            else if(s[i][j]==2)
+ 268   2            {
+ 269   3              if(Key_Time==0)
+ 270   3              {
+ 271   4                Key_Time=100;
+ 272   4                key_sign[i][j]=1;
+ 273   4              }
+ 274   3              else if(!Key_Check_One(j))
+ 275   3              {
+ 276   4                s[i][j]=0;
+ 277   4              }
+ 278   3            }
+ 279   2            else if(s[i][j]==3)
+ 280   2            {
+ 281   3              if(!Key_Check_One(j))
+ 282   3              {
+ 283   4                s[i][j]=0;
+ 284   4                key_sign[i][j]=2;
+ 285   4              }
+ 286   3              
+ 287   3            }
+ 288   2            else if(s[i][j]==4)
+ 289   2            {
+ 290   3              if(Key_Time==0)
+ 291   3              {
+ 292   4                s[i][j]=0;
+ 293   4                key_sign[i][j]=1;           
+ 294   4              }
+ 295   3              else if(Key_Check_One(j))
+ 296   3              {
+ 297   4                s[i][j]=3;
+ 298   4              }
+ 299   3              
+ 300   3            }
+ 301   2          }
+ 302   1      }
+C51 COMPILER V9.54   KEY                                                                   05/08/2026 11:19:55 PAGE 6   
+
+ 303          void Key_Check(void)
+ 304          {
+ 305   1        unsigned char i;
+ 306   1        for(i=1;i<=4;i++)
+ 307   1        {
+ 308   2          switch (i)
+ 309   2          {
+ 310   3            case 1:
+ 311   3              P1=0xFF;
+ 312   3              P1_3=0;
+ 313   3              Key_Check_In(1);
+ 314   3              break;
+ 315   3            case 2:
+ 316   3              P1=0xFF;
+ 317   3              P1_2=0;
+ 318   3              Key_Check_In(2);
+ 319   3              break;
+ 320   3            case 3:
+ 321   3              P1=0xFF;
+ 322   3              P1_1=0;
+ 323   3              Key_Check_In(3);
+ 324   3              break;
+ 325   3            case 4:
+ 326   3              P1=0xFF;
+ 327   3              P1_0=0;
+ 328   3              Key_Check_In(4);
+ 329   3              break;
+ 330   3          }
+ 331   2        }
+ 332   1      }
+ 333          void Timer0_Rountine(void) interrupt 1
+ 334          {
+ 335   1      
+ 336   1        TH0=0xFC;
+ 337   1        TL0=0x18;
+ 338   1        Time_Count++;
+ 339   1        if(Key_Time>0)
+ 340   1        {
+ 341   2          Key_Time--;
+ 342   2        }
+ 343   1        if(Time_Count>=20)
+ 344   1        {
+ 345   2          Time_Count=0;
+ 346   2          Ikey_Check();
+ 347   2          if(Calc_sign||write_sign)
+ 348   2          {
+ 349   3            Key_Check();  
+ 350   3          }
+ 351   2        }
+ 352   1      }
+ 353          void PC_Clear(void)
+ 354          {
+ 355   1        while(--PC_Long)
+ 356   1        {
+ 357   2          PC_list[PC_Long]=' ';
+ 358   2        }
+ 359   1      }
+
+
+MODULE INFORMATION:   STATIC OVERLAYABLE
+   CODE SIZE        =   1296    ----
+   CONSTANT SIZE    =   ----    ----
+C51 COMPILER V9.54   KEY                                                                   05/08/2026 11:19:55 PAGE 7   
+
+   XDATA SIZE       =     70    ----
+   PDATA SIZE       =   ----    ----
+   DATA SIZE        =      8       3
+   IDATA SIZE       =     30    ----
+   BIT SIZE         =   ----    ----
+END OF MODULE INFORMATION.
+
+
+C51 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)

@@ -1,0 +1,40 @@
+C51 COMPILER V9.54   MAIN                                                                  05/12/2026 14:31:27 PAGE 1   
+
+
+C51 COMPILER V9.54, COMPILATION OF MODULE MAIN
+OBJECT MODULE PLACED IN .\Objects\main.obj
+COMPILER INVOKED BY: C:\Keil_v5\C51\BIN\C51.EXE main.c OPTIMIZE(8,SPEED) BROWSE DEBUG OBJECTEXTEND PRINT(.\Listings\main
+                    -.lst) TABS(2) OBJECT(.\Objects\main.obj)
+
+line level    source
+
+   1          #include <STC8H.H>
+   2          void main()
+   3          {
+   4   1        P3M1=0x00;
+   5   1        P3M0=0xFF;
+   6   1        P5M1=0x00;
+   7   1        P5M0=0xFF;
+   8   1        P1M1=0x00;
+   9   1        P1M0=0xFF;
+  10   1        P3=0x00;
+  11   1        P4=0x00;
+  12   1        P5=0x00;
+  13   1        P1=0x00;
+  14   1        P2=0x00;
+  15   1      //  P33=0;
+  16   1      }
+
+
+MODULE INFORMATION:   STATIC OVERLAYABLE
+   CODE SIZE        =     27    ----
+   CONSTANT SIZE    =   ----    ----
+   XDATA SIZE       =   ----    ----
+   PDATA SIZE       =   ----    ----
+   DATA SIZE        =   ----    ----
+   IDATA SIZE       =   ----    ----
+   BIT SIZE         =   ----    ----
+END OF MODULE INFORMATION.
+
+
+C51 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)

@@ -1,0 +1,238 @@
+C51 COMPILER V9.54   OLED                                                                  05/08/2026 10:21:19 PAGE 1   
+
+
+C51 COMPILER V9.54, COMPILATION OF MODULE OLED
+OBJECT MODULE PLACED IN .\Objects\OLED.obj
+COMPILER INVOKED BY: D:\KEIL_C51\C51\BIN\C51.EXE OLED.c OPTIMIZE(8,SPEED) BROWSE DEBUG OBJECTEXTEND PRINT(.\Listings\OLE
+                    -D.lst) TABS(2) OBJECT(.\Objects\OLED.obj)
+
+line level    source
+
+   1          #include <REGX52.H>
+   2          #include "OLED_font.h"
+   3          #include "SPI.h"
+   4          #define OLED_DATA   1
+   5          #define OLED_CMD    0
+   6          void delay_ms(int x)    //@11.0592MHz
+   7          {
+   8   1        unsigned char i, j;
+   9   1        while(x--)
+  10   1        {
+  11   2          i = 11;
+  12   2          j = 190;
+  13   2          
+  14   2          do
+  15   2          {
+  16   3            while (--j);
+  17   3          } while (--i);
+  18   2        }
+  19   1      }
+  20          //修改只需要修改OLED_SendByte
+  21          void OLED_SendByte(unsigned char Byte,unsigned char cmd)
+  22          {
+  23   1        SPI_SendByte(Byte,cmd);
+  24   1      }
+  25          void OLED_SetCursor(unsigned char Line,unsigned char Column)
+  26          {
+  27   1        OLED_SendByte(0xB0|(Line&0x07),OLED_CMD);
+  28   1        OLED_SendByte(0x10|((Column>>4)&0x0F),OLED_CMD);
+  29   1        OLED_SendByte(Column&0x0F,OLED_CMD);
+  30   1      }
+  31          void OLED_ShowDot(unsigned char y,unsigned char x)
+  32          {
+  33   1        unsigned char y_1,y_2;
+  34   1        y_1=(y-1)/8;
+  35   1        y_2=(y-1)%8;    //8->7
+  36   1        OLED_SetCursor(y_1,x-1);
+  37   1        OLED_SendByte(0x01<<y_2,OLED_DATA);
+  38   1      }
+  39          //大小变换修改OLED_ShowChar
+  40          void OLED_ShowChar(unsigned char Line,unsigned char Column,unsigned char Char)
+  41          {
+  42   1        unsigned char i;
+  43   1        OLED_SetCursor(Line-1,(Column-1)*6);
+  44   1        for(i=0;i<6;i++)
+  45   1        {
+  46   2          OLED_SendByte(asc2_0806[Char-' '][i],OLED_DATA);
+  47   2        }
+  48   1      }
+  49          void OLED_ShowString(unsigned char Line,unsigned char Column,char *String)
+  50          {
+  51   1        unsigned char i;
+  52   1        for(i=0;String[i]!='\0'&&i<=20-Column+1;i++)
+  53   1        {
+  54   2          OLED_ShowChar(Line,Column+i,String[i]);
+C51 COMPILER V9.54   OLED                                                                  05/08/2026 10:21:19 PAGE 2   
+
+  55   2      
+  56   2        }
+  57   1      }
+  58          void OLED_ShowLongString(unsigned char Line,unsigned char Column,char *String)
+  59          {
+  60   1        unsigned char i;
+  61   1        for(i=0;String[i]!='\0';i++)
+  62   1        {
+  63   2          if(i==0)
+  64   2          {
+  65   3            OLED_ShowString(Line,Column,String);      
+  66   3          }
+  67   2          else if(i==21)
+  68   2          {
+  69   3            OLED_ShowString(Line+1,1,String+21);
+  70   3          }
+  71   2          else if(i==42)
+  72   2          {
+  73   3            OLED_ShowString(Line+2,1,String+42);
+  74   3          }
+  75   2        }
+  76   1      }
+  77          long OLED_Pow(unsigned char x,unsigned char y)
+  78          {
+  79   1        unsigned char i;
+  80   1        long Num=1;
+  81   1        for(i=0;i<y;i++)
+  82   1        {
+  83   2          Num*=x;
+  84   2        }
+  85   1        return Num;
+  86   1      }
+  87          void OLED_ShowUnsignedNum(unsigned char Line,unsigned char Column,int Num)
+  88          {
+  89   1        unsigned char Long=0;
+  90   1        unsigned char i;
+  91   1        if(Num==0)  Long=1;
+  92   1        else 
+  93   1        {
+  94   2          while(OLED_Pow(10,Long)<=Num)
+  95   2          {
+  96   3            Long++;
+  97   3          }
+  98   2        }
+  99   1        for(i=0;i<Long;i++)
+ 100   1        {
+ 101   2          OLED_ShowChar(Line,Column+i,Num/OLED_Pow(10,Long-i-1)%10+'0');
+ 102   2        }
+ 103   1        
+ 104   1      }
+ 105          void OLED_ShowNum(unsigned char Line,unsigned char Column,int Num)
+ 106          {
+ 107   1        unsigned char Long=0;
+ 108   1        unsigned char i;
+ 109   1        unsigned char Num_sign=1;
+ 110   1        if(Num<0)   
+ 111   1        {
+ 112   2          Num=-Num;
+ 113   2          Num_sign=0;
+ 114   2        }
+ 115   1        if(Num==0)  Long=1;
+ 116   1        else 
+C51 COMPILER V9.54   OLED                                                                  05/08/2026 10:21:19 PAGE 3   
+
+ 117   1        {
+ 118   2          while(OLED_Pow(10,Long)<=Num)
+ 119   2          {
+ 120   3            Long++;
+ 121   3          }
+ 122   2        }
+ 123   1        if(Num_sign==0)    OLED_ShowChar(Line,Column,'-');
+ 124   1        else   OLED_ShowChar(Line,Column,'+');
+ 125   1        for(i=0;i<Long;i++)
+ 126   1        {
+ 127   2          OLED_ShowChar(Line,Column+i+1,Num/OLED_Pow(10,Long-i-1)%10+'0');
+ 128   2        }
+ 129   1      }
+ 130          //void OLED_ShowFloat(unsigned char Line,unsigned char Column,float Float,unsigned char Length1,unsigned c
+             -har Length2)
+ 131          //{
+ 132          //  unsigned char Float_Sign=1;
+ 133          //  idata int Float_f;
+ 134          //  idata int Float_i;
+ 135          //  if(Float<0)    
+ 136          //  {
+ 137          //    Float=-Float;
+ 138          //    Float_Sign=0;
+ 139          //  }
+ 140          //  Float_i=(int)Float;
+ 141          //  Float_f=(Float-Float_i)*OLED_Pow(10,Length2)+0.5;
+ 142          //  if(Float_f>=OLED_Pow(10,Length2))
+ 143          //  {
+ 144          //    Float_i+=1;
+ 145          //    Float_f-=OLED_Pow(10,Length2);
+ 146          //  }
+ 147          //  if(Float_Sign==0)    OLED_ShowChar(Line,Column,'-');
+ 148          //  else    OLED_ShowChar(Line,Column,'+');
+ 149          
+ 150          //  OLED_ShowUnsignedNum(Line,Column+1,Float_i);
+ 151          //  OLED_ShowChar(Line,Column+1+Length1,'.');
+ 152          //  OLED_ShowUnsignedNum(Line,Column+2+Length1,Float_f);
+ 153          //  
+ 154          //  
+ 155          //  
+ 156          //}
+ 157          
+ 158            
+ 159          void OLED_Clear(void)
+ 160          {
+ 161   1        unsigned char i,j;
+ 162   1        for(i=0;i<8;i++)
+ 163   1        {
+ 164   2          OLED_SetCursor(i,0);
+ 165   2          for(j=0;j<128;j++)
+ 166   2          {
+ 167   3            SPI_SendByte(0x00,OLED_DATA);
+ 168   3          }
+ 169   2        }
+ 170   1      }
+ 171          void OLED_Init(void)
+ 172          {
+ 173   1          SPI_RES(0);
+ 174   1          delay_ms(10);
+ 175   1          SPI_RES(1);
+ 176   1          SPI_SendByte(0xAE, OLED_CMD); // display off
+ 177   1          SPI_SendByte(0x00, OLED_CMD); // set low col
+C51 COMPILER V9.54   OLED                                                                  05/08/2026 10:21:19 PAGE 4   
+
+ 178   1          SPI_SendByte(0x10, OLED_CMD); // set high col
+ 179   1          SPI_SendByte(0x40, OLED_CMD); // set start line
+ 180   1          SPI_SendByte(0x81, OLED_CMD); // set contrast
+ 181   1          SPI_SendByte(0xCF, OLED_CMD); // contrast val
+ 182   1          SPI_SendByte(0xA1, OLED_CMD); // seg remap
+ 183   1          SPI_SendByte(0xC8, OLED_CMD); // com scan dec
+ 184   1          SPI_SendByte(0xA6, OLED_CMD); // normal display
+ 185   1          SPI_SendByte(0xA8, OLED_CMD); // multiplex
+ 186   1          SPI_SendByte(0x3F, OLED_CMD); // duty = 1/64
+ 187   1          SPI_SendByte(0xD3, OLED_CMD); // display offset
+ 188   1          SPI_SendByte(0x00, OLED_CMD); // no offset
+ 189   1          SPI_SendByte(0xD5, OLED_CMD); // osc divide
+ 190   1          SPI_SendByte(0x80, OLED_CMD); //
+ 191   1          SPI_SendByte(0xD9, OLED_CMD); // pre-charge
+ 192   1          SPI_SendByte(0xF1, OLED_CMD); //
+ 193   1          SPI_SendByte(0xDA, OLED_CMD); // com pins
+ 194   1          SPI_SendByte(0x12, OLED_CMD); //
+ 195   1          SPI_SendByte(0xDB, OLED_CMD); // vcomh
+ 196   1          SPI_SendByte(0x40, OLED_CMD); //
+ 197   1          SPI_SendByte(0x20, OLED_CMD); // addressing mode
+ 198   1          SPI_SendByte(0x02, OLED_CMD); //
+ 199   1          SPI_SendByte(0x8D, OLED_CMD); // charge pump
+ 200   1          SPI_SendByte(0x14, OLED_CMD); //
+ 201   1          SPI_SendByte(0xA4, OLED_CMD); // display all on resume
+ 202   1          SPI_SendByte(0xA6, OLED_CMD); // normal display
+ 203   1          OLED_Clear();
+ 204   1          SPI_SendByte(0xAF, OLED_CMD); /* display ON */
+ 205   1        
+ 206   1        
+ 207   1      }
+
+
+MODULE INFORMATION:   STATIC OVERLAYABLE
+   CODE SIZE        =    947    ----
+   CONSTANT SIZE    =    552    ----
+   XDATA SIZE       =   ----    ----
+   PDATA SIZE       =   ----    ----
+   DATA SIZE        =   ----      38
+   IDATA SIZE       =   ----    ----
+   BIT SIZE         =   ----    ----
+END OF MODULE INFORMATION.
+
+
+C51 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)

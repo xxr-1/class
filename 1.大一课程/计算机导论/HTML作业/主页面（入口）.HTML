@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>个人自我介绍网页</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: "Microsoft YaHei", Arial, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa, #c3cfe2);
+            color: #333;
+        }
+
+        .container {
+            width: 80%;
+            max-width: 900px;
+            margin: 40px auto;
+            background: #fff;
+            border-radius: 16px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+            overflow: hidden;
+        }
+
+        .header {
+            background: #4a90e2;
+            color: #fff;
+            text-align: center;
+            padding: 30px 20px;
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 32px;
+        }
+
+        .content {
+            display: flex;
+            flex-wrap: wrap;
+            padding: 30px;
+            gap: 30px;
+        }
+
+        .photo {
+            flex: 1 1 250px;
+            text-align: center;
+        }
+
+        .photo img {
+            width: 220px;
+            height: 280px;
+            object-fit: cover;
+            border-radius: 12px;
+            border: 4px solid #4a90e2;
+        }
+
+        .info {
+            flex: 2 1 400px;
+            line-height: 1.8;
+        }
+
+        .info h2 {
+            margin-top: 0;
+            color: #4a90e2;
+        }
+
+        .info ul {
+            padding-left: 20px;
+        }
+
+        .goal-btn {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 12px 24px;
+            background: #4a90e2;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+        .goal-btn:hover {
+            background: #357abd;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 15px;
+            background: #f0f4f8;
+            color: #666;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>我的个人自我介绍</h1>
+        </div>
+
+        <div class="content">
+            <div class="photo">
+                <img src="photo.jpg" alt="我的照片">
+            </div>
+
+            <div class="info">
+                <h2>个人简介</h2>
+                <p>
+                    大家好，我是杭州电子科技大学的大一学生，目前在学习计算机基础知识以及嵌入式开发基础(学习基于keil的项目编程)
+                </p>
+
+                <h2>我的基本信息</h2>
+                <ul>
+                    <li><strong>姓名：</strong>徐新锐</li>
+                    <li><strong>性别：</strong>男</li>
+                    <li><strong>学校：</strong>杭州电子科技大学</li>
+                    <li><strong>专业：</strong>智能科学与技术</li>
+                    <li><strong>兴趣爱好：</strong>编程，羽毛球</li>
+                </ul>
+
+                <h2>学习目标</h2>
+                <a href="goal.html" class="goal-btn">点击查看学习目标</a>
+            </div>
+        </div>
+
+        <div class="footer">
+        </div>
+    </div>
+</body>
+</html>

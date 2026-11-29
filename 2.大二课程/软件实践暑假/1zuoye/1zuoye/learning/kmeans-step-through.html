@@ -1,0 +1,125 @@
+<div id="carbon-kmeans-lesson">
+  <h3>六座虚构城市的 KMeans 分组过程</h3>
+  <div class="viz-controls">
+    <label class="form-label">分组数 K
+      <select class="form-select" id="ck-k"><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option><option value="4">4</option></select>
+    </label>
+    <button type="button" class="btn" id="ck-prev">上一步</button>
+    <button type="button" class="btn btn-primary" id="ck-next">分配城市</button>
+  </div>
+  <div class="viz-row text-small"><span>● 城市</span><span>◇ 中心</span><span>虚构单特征数据</span></div>
+  <div id="ck-plot"></div>
+  <div id="ck-state" class="text-small" aria-live="polite"></div>
+  <span id="ck-accessible" class="sr-only"></span>
+</div>
+<style>
+  #carbon-kmeans-lesson #ck-plot {width:100%;margin:12px 0 6px}
+  #carbon-kmeans-lesson .ck-svg {display:block;width:100%;overflow:visible}
+  #carbon-kmeans-lesson .ck-svg text {font-size:12px;fill:var(--foreground)}
+  #carbon-kmeans-lesson .ck-movable {transition:transform 350ms ease}
+  @media(prefers-reduced-motion:reduce){#carbon-kmeans-lesson .ck-movable{transition:none}}
+</style>
+<script>
+(() => {
+  const root=document.getElementById('carbon-kmeans-lesson');
+  const plot=root.querySelector('#ck-plot');
+  const kInput=root.querySelector('#ck-k');
+  const prev=root.querySelector('#ck-prev');
+  const next=root.querySelector('#ck-next');
+  const stateLabel=root.querySelector('#ck-state');
+  const accessible=root.querySelector('#ck-accessible');
+  const names=['A','B','C','D','E','F'];
+  const values=[1,2,3,8,9,10];
+  const ns='http://www.w3.org/2000/svg';
+  const color=i=>i<0?'var(--foreground)':`var(--viz-series-${i+1})`;
+  let history=[],step=0,svg,frameGroup,cityGroups=[],centerGroups=[];
+  const make=(tag,attrs,parent,text)=>{
+    const el=document.createElementNS(ns,tag);
+    Object.entries(attrs||{}).forEach(([key,value])=>el.setAttribute(key,String(value)));
+    if(text!==undefined)el.textContent=text;
+    if(parent)parent.appendChild(el);
+    return el;
+  };
+  function states(k){
+    let centers=values.slice(0,k),labels=null;
+    const out=[{centers:centers.slice(),labels:null,phase:'初始中心',done:false}];
+    for(let r=0;r<30;r++){
+      const assigned=values.map(v=>{
+        const ds=centers.map(c=>(v-c)**2);
+        return ds.indexOf(Math.min(...ds));
+      });
+      const stable=labels!==null&&assigned.every((v,i)=>v===labels[i]);
+      out.push({centers:centers.slice(),labels:assigned.slice(),phase:stable?'分组稳定':'按最近中心分配',done:stable});
+      if(stable)break;
+      labels=assigned;
+      centers=centers.map((old,c)=>{
+        const members=values.filter((v,i)=>labels[i]===c);
+        return members.length?members.reduce((a,b)=>a+b,0)/members.length:old;
+      });
+      out.push({centers:centers.slice(),labels:labels.slice(),phase:'中心移到本组平均值',done:false});
+    }
+    return out;
+  }
+  function initialise(){
+    history=states(Number(kInput.value));step=0;
+    plot.replaceChildren();
+    svg=make('svg',{class:'ck-svg',role:'img','aria-labelledby':'ck-svg-title ck-svg-desc'},plot);
+    make('title',{id:'ck-svg-title'},svg,'六座虚构城市按排放规模进行KMeans分组');
+    make('desc',{id:'ck-svg-desc'},svg,'横向位置为排放规模，纵向分行表示当前分组。圆点是城市，菱形是中心。');
+    frameGroup=make('g',{},svg);
+    cityGroups=names.map((name,i)=>{
+      const g=make('g',{class:'ck-movable','data-city':name},svg);
+      make('circle',{r:6},g);
+      make('text',{'text-anchor':'middle',y:-13},g,`${name} ${values[i]}`);
+      return g;
+    });
+    centerGroups=history[0].centers.map((_,i)=>{
+      const g=make('g',{class:'ck-movable','data-center':i},svg);
+      make('path',{d:'M0,-8 L8,0 L0,8 L-8,0 Z',fill:'var(--background)',stroke:color(i),'stroke-width':2},g);
+      make('text',{'text-anchor':'middle',y:25},g);
+      return g;
+    });
+    draw();
+  }
+  function draw(){
+    const state=history[step],k=Number(kInput.value);
+    const width=Math.max(220,Math.floor(plot.getBoundingClientRect().width));
+    const left=58,right=22,top=26,rowHeight=84;
+    const height=top+(k+1)*rowHeight+54;
+    const min=Math.min(...values,...state.centers),max=Math.max(...values,...state.centers);
+    const padding=(max-min)*.1||1;
+    const x=v=>left+(v-min+padding)/(max-min+2*padding)*(width-left-right);
+    const y=row=>top+26+row*rowHeight;
+    svg.setAttribute('viewBox',`0 0 ${width} ${height}`);
+    svg.setAttribute('height',height);
+    frameGroup.replaceChildren();
+    make('rect',{'data-chart-frame':'',x:left,y:top,width:width-left-right,height:(k+1)*rowHeight+8,fill:'none',stroke:'var(--border)'},frameGroup);
+    for(let row=0;row<=k;row++){
+      make('text',{x:left-10,y:y(row)+4,'text-anchor':'end'},frameGroup,row===0?'待分组':`簇 ${row-1}`);
+      if(row>0)make('line',{x1:left,x2:width-right,y1:y(row)-30,y2:y(row)-30,stroke:'var(--border)'},frameGroup);
+    }
+    [1,4,7,10].forEach(value=>make('text',{x:x(value),y:height-27,'text-anchor':'middle'},frameGroup,String(value)));
+    make('text',{x:(left+width-right)/2,y:height-7,'text-anchor':'middle',class:'axis-title','data-axis':'x'},frameGroup,'排放规模（教学单位）');
+    cityGroups.forEach((g,i)=>{
+      const label=state.labels?state.labels[i]:-1;
+      g.setAttribute('transform',`translate(${x(values[i])},${y(label+1)})`);
+      g.querySelector('circle').setAttribute('fill',color(label));
+    });
+    centerGroups.forEach((g,i)=>{
+      g.setAttribute('transform',`translate(${x(state.centers[i])},${y(i+1)+17})`);
+      g.querySelector('text').textContent=`中心 ${Number(state.centers[i].toFixed(2))}`;
+    });
+    const sse=state.labels?values.reduce((sum,v,i)=>sum+(v-state.centers[state.labels[i]])**2,0):null;
+    stateLabel.textContent=`第 ${step} 步 · ${state.phase} · 距离平方和 ${sse===null?'待计算':sse.toFixed(2)}`;
+    accessible.textContent=state.labels?names.map((n,i)=>`${n}，规模${values[i]}，簇${state.labels[i]}`).join('；'):'城市尚未分组，初始中心为'+state.centers.join('、');
+    prev.disabled=step===0;next.disabled=step===history.length-1;
+    next.textContent=next.disabled?'已稳定':history[step+1].phase==='中心移到本组平均值'?'移动中心':'分配城市';
+    root.dataset.step=String(step);root.dataset.sse=sse===null?'':String(sse);root.dataset.labels=JSON.stringify(state.labels);root.dataset.centers=JSON.stringify(state.centers);
+  }
+  prev.addEventListener('click',()=>{if(step>0){step--;draw();}});
+  next.addEventListener('click',()=>{if(step<history.length-1){step++;draw();}});
+  kInput.addEventListener('change',initialise);
+  new ResizeObserver(draw).observe(plot);
+  initialise();
+})();
+</script>
